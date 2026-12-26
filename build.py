@@ -1,8 +1,9 @@
 """Turn entry.json and the photos in img/ into building-a-day.epub, and add the building to views.json (for the iPad widget).
-Usage: python3 build.py        Needs Pillow. Photos are cropped, greyed and shrunk for a 480 x 800 e-ink screen.
+Usage: python3 build.py        Also keeps a copy in books/ and lists it in books.json (for the reader's map).  Needs Pillow. Photos are cropped, greyed and shrunk for a 480 x 800 e-ink screen.
 
 entry.json:
 { "day": 43, "slug": "salk-institute", "name": "Salk Institute", "architects": "Louis Kahn", "year": "1965", "place": "La Jolla, California",
+  "lat": 32.8872, "lng": -117.2529,
   "term": "Served and servant spaces",
   "facts": [["Where","..."],["Architect","..."],["Engineer","..."],["Built","..."],["Movement","..."]],
   "oneline": "...",
@@ -17,6 +18,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 OUT, VIEWS = Path('building-a-day.epub'), Path('views.json')
 E = json.loads(Path('entry.json').read_text())
+if not all(isinstance(E.get(k), (int, float)) for k in ('lat', 'lng')): sys.exit('STOP: entry.json needs lat and lng (numbers, 4 decimals), the position of the building itself')
 def font(size, k=''):
     for f in (f'/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed{k}.ttf', f'/usr/share/fonts/truetype/dejavu/DejaVuSerif{k}.ttf', f'/usr/share/fonts/truetype/liberation/LiberationSerif-{ {"": "Regular", "-Bold": "Bold", "-Italic": "Italic"}[k]}.ttf'):
         if Path(f).exists(): return ImageFont.truetype(f, size)
@@ -90,5 +92,10 @@ v = json.loads(VIEWS.read_text()) if VIEWS.exists() else []
 v = [x for x in v if x['id'] != E['slug']]
 v.insert(0, {'id': E['slug'], 'day': E['day'], 'name': E['name'], 'architects': E['architects'], 'year': E['year'], 'place': E['place'], **E['views']})
 VIEWS.write_text(json.dumps(v[:20], ensure_ascii=False, indent=1))
+Path('books').mkdir(exist_ok=True)
+keep = f"{int(E['day']):03d}-{E['slug']}.epub"; (Path('books') / keep).write_bytes(OUT.read_bytes())
+BOOKS = Path('books.json'); k = [x for x in (json.loads(BOOKS.read_text()) if BOOKS.exists() else []) if x['day'] != E['day']]
+k.append({**{f: E[f] for f in ('day', 'slug', 'name', 'architects', 'year', 'place', 'term', 'lat', 'lng')}, 'file': keep, 'size': size})
+BOOKS.write_text(json.dumps(sorted(k, key=lambda x: x['day']), ensure_ascii=False, indent=1))
 print(f"OK: day {E['day']}, {E['name']}: {words} words ({words/220:.1f} min), {len(ims)-1} pictures, {size} bytes")
 if not 1000 <= words <= 1500: print('CHECK: aim for 1,100 to 1,400 words, about 5 to 6 minutes')
