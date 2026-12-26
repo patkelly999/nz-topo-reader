@@ -86,7 +86,7 @@ def body(fmt, **item):
 
 def main():
     if not KEY:
-        say("No key found. Add a repository secret named LINZ_KEY.")
+        say("No key found. Add a repository secret named LINZ_API_KEY.")
         return
     st, d, _ = call("GET", f"{API}/layers/{LAYER}/")
     say("Layer:", st, (d or {}).get("title"), "| kind:", (d or {}).get("kind"))
