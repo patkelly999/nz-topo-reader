@@ -1,0 +1,26 @@
+name: Sleep screen data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [run/art.json]
+permissions:
+  contents: write
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q --break-system-packages pillow
+      - env:
+          LINZ_KEY: ${{ secrets.LINZ_API_KEY }}
+        run: python3 art.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan art-data
+          git rm -rfq --cached .
+          git add -f art
+          git commit -qm "Sleep screen data"
+          git push -f origin art-data
