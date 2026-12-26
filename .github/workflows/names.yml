@@ -1,0 +1,26 @@
+name: Names data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [run/names.json]
+permissions:
+  contents: write
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q --break-system-packages shapely
+      - env:
+          LINZ_KEY: ${{ secrets.LINZ_API_KEY }}
+        run: python3 names.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan names-data
+          git rm -rfq --cached .
+          git add -f art
+          git commit -qm "Names data"
+          git push -f origin names-data
