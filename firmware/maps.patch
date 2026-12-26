@@ -1,0 +1,1944 @@
+diff --git a/lib/LibraryIndex/LibraryBuilder.cpp b/lib/LibraryIndex/LibraryBuilder.cpp
+index cf6f456..66a5213 100644
+--- a/lib/LibraryIndex/LibraryBuilder.cpp
++++ b/lib/LibraryIndex/LibraryBuilder.cpp
+@@ -217,12 +217,13 @@ bool equalsLowerAscii(const std::string_view name, const std::string_view lower)
+ 
+ bool isLibrarySkipped(const std::string_view path, bool isNormalizedPath = false) {
+   // Library-only exclusions: these directories must remain accessible in file managers.
+-  constexpr std::string_view ROOTS[] = {"fonts", "dictionaries", "plugins", "sleep", "sleep-overlay"};
++  constexpr std::string_view ROOTS[] = {"fonts", "dictionaries", "plugins", "sleep", "sleep-overlay", "maps"};
+   const std::string_view relativePath = isNormalizedPath ? path : normalizeLibraryRootAliases(path);
+   const std::string_view name = relativePath.substr(0, relativePath.find('/'));
+   for (const auto root : ROOTS) {
+     if (equalsLowerAscii(name, root)) return true;
+   }
++  if (name.substr(0, 6) == "Topo50") return true;  // map sheets, opened from Maps
+   return false;
+ }
+ 
+diff --git a/src/activities/ActivityManager.cpp b/src/activities/ActivityManager.cpp
+index 48abb30..9e44ae5 100644
+--- a/src/activities/ActivityManager.cpp
++++ b/src/activities/ActivityManager.cpp
+@@ -25,6 +25,7 @@
+ #include "home/FileBrowserActivity.h"
+ #include "home/HomeActivity.h"
+ #include "library/LibraryListActivity.h"
++#include "maps/MapsActivity.h"
+ #include "network/CrossPointWebServerActivity.h"
+ #include "network/UsbDriveActivity.h"
+ #include "plugins/PluginCatalogActivity.h"
+@@ -334,6 +335,16 @@ void ActivityManager::goToBrowser() {
+   }
+ }
+ 
++void ActivityManager::goToMaps(const bool buildings) {
++  auto activity =
++      makeUniqueNoThrow<MapsActivity>(renderer, mappedInput, buildings ? kmaps::Mode::Buildings : kmaps::Mode::Topo);
++  if (!activity) {
++    LOG_ERR("ACT", "OOM: maps activity");
++    return;
++  }
++  replaceActivity(std::move(activity));
++}
++
+ void ActivityManager::goToPlugins() {
+   replaceActivity(std::make_unique<PluginCatalogActivity>(renderer, mappedInput, /*rootMode=*/true));
+ }
+@@ -375,7 +386,11 @@ void ActivityManager::goToFullScreenMessage(std::string message, EpdFontFamily::
+ void ActivityManager::goHome(HomeMenuItem initialMenuItem, bool cleanInitialRefresh) {
+   if (initialMenuItem == HomeMenuItem::NONE && currentActivity) {
+     const auto& activityName = currentActivity->name;
+-    if (activityName == "FileBrowser") {
++    if (activityName == "Maps") {
++      initialMenuItem = HomeMenuItem::MAPS;
++    } else if (activityName == "Buildings") {
++      initialMenuItem = HomeMenuItem::BUILDINGS;
++    } else if (activityName == "FileBrowser") {
+       initialMenuItem = HomeMenuItem::FILE_BROWSER;
+     } else if (activityName == "Library") {
+       initialMenuItem = HomeMenuItem::LIBRARY;
+diff --git a/src/activities/ActivityManager.h b/src/activities/ActivityManager.h
+index 401fa57..04e4360 100644
+--- a/src/activities/ActivityManager.h
++++ b/src/activities/ActivityManager.h
+@@ -18,7 +18,7 @@
+ class Activity;    // forward declaration
+ class RenderLock;  // forward declaration
+ 
+-enum class HomeMenuItem { NONE, FILE_BROWSER, LIBRARY, PLUGINS, OPDS_BROWSER, FILE_TRANSFER, SETTINGS_MENU };
++enum class HomeMenuItem { NONE, MAPS, BUILDINGS, FILE_BROWSER, LIBRARY, PLUGINS, OPDS_BROWSER, FILE_TRANSFER, SETTINGS_MENU };
+ 
+ /**
+  * ActivityManager
+@@ -93,6 +93,7 @@ class ActivityManager {
+   void goToLibrary();
+   void goToBrowser();
+   void goToPlugins();
++  void goToMaps(bool buildings);
+   void goToReader(std::string path, bool allowFastInitialRefresh = false);
+   void goToSleep(bool fromTimeout = false);
+   void goToBoot();
+diff --git a/src/activities/home/HomeActivity.cpp b/src/activities/home/HomeActivity.cpp
+index f57f2e1..bce09c4 100644
+--- a/src/activities/home/HomeActivity.cpp
++++ b/src/activities/home/HomeActivity.cpp
+@@ -29,7 +29,7 @@
+ #include "util/BookProgress.h"
+ 
+ int HomeActivity::getMenuItemCount() const {
+-  int count = 4;  // File Browser, Library, File transfer, Settings
++  int count = 6;  // Maps, Building a Day, File Browser, Library, File transfer, Settings
+   if (!recentBooks.empty()) {
+     count += recentBooks.size();
+   }
+@@ -359,6 +359,12 @@ void HomeActivity::loop() {
+     }
+     const int menuIndex = selectorIndex - static_cast<int>(recentBooks.size());
+     switch (indexToMenuItem(menuIndex, slotItem())) {
++      case HomeMenuItem::MAPS:
++        activityManager.goToMaps(false);
++        break;
++      case HomeMenuItem::BUILDINGS:
++        activityManager.goToMaps(true);
++        break;
+       case HomeMenuItem::FILE_BROWSER:
+         onFileBrowserOpen();
+         break;
+@@ -580,13 +586,13 @@ void HomeActivity::render(RenderLock&&) {
+                           std::bind(&HomeActivity::storeCoverBuffer, this), continueReadingProgress);
+ 
+   // Build menu items dynamically
+-  std::vector<const char*> menuItems = {tr(STR_BROWSE_FILES), tr(STR_LIBRARY), tr(STR_FILE_TRANSFER),
+-                                        tr(STR_SETTINGS_TITLE)};
+-  std::vector<UIIcon> menuIcons = {Folder, Library, Transfer, Settings};
++  std::vector<const char*> menuItems = {"Maps", "Building a Day", tr(STR_BROWSE_FILES), tr(STR_LIBRARY),
++                                        tr(STR_FILE_TRANSFER), tr(STR_SETTINGS_TITLE)};
++  std::vector<UIIcon> menuIcons = {Maps, Buildings, Folder, Library, Transfer, Settings};
+ 
+   if (slotItem() != HomeMenuItem::NONE) {
+-    menuItems.insert(menuItems.begin() + 2, hasPlugins ? tr(STR_PLUGINS) : tr(STR_OPDS_BROWSER));
+-    menuIcons.insert(menuIcons.begin() + 2, hasPlugins ? Plugins : Book);
++    menuItems.insert(menuItems.begin() + 4, hasPlugins ? tr(STR_PLUGINS) : tr(STR_OPDS_BROWSER));
++    menuIcons.insert(menuIcons.begin() + 4, hasPlugins ? Plugins : Book);
+   }
+ 
+   if (metrics.homeContinueReadingInMenu && !recentBooks.empty()) {
+@@ -598,8 +604,9 @@ void HomeActivity::render(RenderLock&&) {
+   GUI.drawButtonMenu(
+       renderer,
+       Rect{content.x, metrics.homeTopPadding + metrics.homeCoverTileHeight + metrics.homeMenuTopOffset, content.width,
+-           pageHeight - (metrics.headerHeight + metrics.homeTopPadding + metrics.verticalSpacing +
+-                         metrics.homeMenuTopOffset + metrics.buttonHintsHeight)},
++           // The room that is really left under the cover: the themes fit their rows into it.
++           pageHeight - (metrics.homeTopPadding + metrics.homeCoverTileHeight + metrics.homeMenuTopOffset +
++                         metrics.buttonHintsHeight + 4)},
+       static_cast<int>(menuItems.size()),
+       metrics.homeContinueReadingInMenu ? selectorIndex : selectorIndex - recentBooks.size(),
+       [&menuItems](int index) { return std::string(menuItems[index]); },
+diff --git a/src/activities/home/HomeActivity.h b/src/activities/home/HomeActivity.h
+index a395d1a..85b54d2 100644
+--- a/src/activities/home/HomeActivity.h
++++ b/src/activities/home/HomeActivity.h
+@@ -48,6 +48,10 @@ class HomeActivity final : public Activity {
+   // Convert HomeMenuItem to menu index (used in onEnter)
+   static int menuItemToIndex(HomeMenuItem item, HomeMenuItem slot) {
+     int i = 0;
++    if (item == HomeMenuItem::MAPS) return i;
++    ++i;
++    if (item == HomeMenuItem::BUILDINGS) return i;
++    ++i;
+     if (item == HomeMenuItem::FILE_BROWSER) return i;
+     ++i;
+     if (item == HomeMenuItem::LIBRARY) return i;
+@@ -65,6 +69,8 @@ class HomeActivity final : public Activity {
+   // Convert menu index to HomeMenuItem (used in loop)
+   static HomeMenuItem indexToMenuItem(int idx, HomeMenuItem slot) {
+     int i = 0;
++    if (idx == i++) return HomeMenuItem::MAPS;
++    if (idx == i++) return HomeMenuItem::BUILDINGS;
+     if (idx == i++) return HomeMenuItem::FILE_BROWSER;
+     if (idx == i++) return HomeMenuItem::LIBRARY;
+     if (slot != HomeMenuItem::NONE && idx == i++) return slot;
+diff --git a/src/activities/maps/KMaps.cpp b/src/activities/maps/KMaps.cpp
+new file mode 100644
+index 0000000..422ea8f
+--- /dev/null
++++ b/src/activities/maps/KMaps.cpp
+@@ -0,0 +1,1074 @@
++#include "KMaps.h"
++
++#include <algorithm>
++#include <cmath>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++namespace kmaps {
++
++void Free::operator()(void* p) const { free(p); }
++
++namespace {
++constexpr int SHEET_W = 4800, SHEET_H = 7200;  // one sheet, 5 m a pixel
++constexpr int STRIP = 34;                       // height of the information strip
++constexpr int ROWS_SHOWN = 9, ROW_H = 74;
++constexpr const char* SECTIONS[5] = {"FONTS", "SHEETS", "PLACES", "INDEX", "WORLD"};
++constexpr const char* KINDS[6] = {"Hut", "Town", "Peak", "Pass", "Lake", "Track"};
++constexpr const char* KIND_ROWS[7] = {"Everything", "Huts", "Towns", "Peaks", "Passes", "Lakes", "Tracks"};
++constexpr uint32_t STATE_MAGIC = 0x31534D4B;
++
++uint32_t decode(const char*& p) {
++  const auto* s = reinterpret_cast<const uint8_t*>(p);
++  uint32_t c = *s;
++  int n = c < 0x80 ? 0 : c < 0xE0 ? 1 : c < 0xF0 ? 2 : 3;
++  if (n) c &= 0x3F >> n;
++  ++p;
++  while (n-- && (*p & 0xC0) == 0x80) c = (c << 6) | (*p++ & 0x3F);
++  return c;
++}
++int mod(int a, int n) { return ((a % n) + n) % n; }
++int floorDiv(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }
++}  // namespace
++
++// ---------------------------------------------------------------- canvas
++void Canvas::clear() {
++  memset(hi, 0, PLANE);
++  memset(lo, 0, PLANE);
++  grey = false;
++}
++void Canvas::rect(int x, int y, int w, int h, bool black) {
++  const int x1 = std::min(x + w, W), y1 = std::min(y + h, H);
++  x = std::max(x, 0);
++  y = std::max(y, 0);
++  if (x >= x1 || y >= y1) return;
++  const int b0 = y >> 3, b1 = (y1 - 1) >> 3;
++  const uint8_t m0 = 0xFF >> (y & 7), m1 = 0xFF << (7 - ((y1 - 1) & 7));
++  for (int i = x; i < x1; ++i) {
++    const int col = (W - 1 - i) * COL;
++    for (uint8_t* p : {hi + col, lo + col}) {
++      for (int b = b0; b <= b1; ++b) {
++        uint8_t m = 0xFF;
++        if (b == b0) m &= m0;
++        if (b == b1) m &= m1;
++        p[b] = black ? p[b] | m : p[b] & ~m;
++      }
++    }
++  }
++}
++void Canvas::pixel(int x, int y, bool black) {
++  if (x < 0 || y < 0 || x >= W || y >= H) return;
++  const int i = (W - 1 - x) * COL + (y >> 3);
++  const uint8_t m = 0x80 >> (y & 7);
++  if (black) {
++    hi[i] |= m;
++    lo[i] |= m;
++  } else {
++    hi[i] &= ~m;
++    lo[i] &= ~m;
++  }
++}
++void Canvas::frame(int x, int y, int w, int h, int t, bool black) {
++  rect(x, y, w, t, black);
++  rect(x, y + h - t, w, t, black);
++  rect(x, y, t, h, black);
++  rect(x + w - t, y, t, h, black);
++}
++void Canvas::round(int x, int y, int w, int h, int r, bool black) {
++  for (int i = 0; i < w; ++i) {
++    const int d = std::max(r - i, i - (w - 1 - r));
++    const int cut = d > 0 ? r - static_cast<int>(std::sqrt(static_cast<float>(r * r - d * d)) + 0.5f) : 0;
++    rect(x + i, y + cut, 1, h - 2 * cut, black);
++  }
++}
++void Canvas::disc(int cx, int cy, int r, bool black) {
++  for (int i = -r; i <= r; ++i) {
++    const int h = static_cast<int>(std::sqrt((r + 0.3f) * (r + 0.3f) - i * i));
++    rect(cx + i, cy - h, 1, 2 * h + 1, black);
++  }
++}
++
++// ---------------------------------------------------------------- data
++bool App::section(int i, Buf<uint8_t>& out) {
++  out.reset(static_cast<uint8_t*>(host.alloc(secLen[i] + 1)));
++  if (!out || !data->read(secOff[i], out.get(), secLen[i])) return false;
++  out.get()[secLen[i]] = 0;
++  return true;
++}
++
++bool App::begin() {
++  data = host.open("/Maps/maps.dat");
++  uint8_t h[12 + 16 * 5];
++  if (!data) {
++    why = "Copy the Maps folder onto the reader";
++    return false;
++  }
++  why = "maps.dat is damaged. Copy it again";
++  if (!data->read(0, h, sizeof(h)) || memcmp(h, "KMAP", 4) != 0) return false;
++  for (int i = 0; i < 5; ++i) {
++    char name[9] = {};
++    memcpy(name, h + 12 + 16 * i, 8);
++    if (strcmp(name, SECTIONS[i]) != 0) return false;
++    memcpy(&secOff[i], h + 20 + 16 * i, 4);
++    memcpy(&secLen[i], h + 24 + 16 * i, 4);
++    if (secOff[i] > data->size() || secLen[i] > data->size() - secOff[i]) return false;
++  }
++  if (!section(0, fonts)) return false;
++
++  if (mode == Mode::Topo) {
++    if (!section(1, sheetBuf) || !section(2, placeBuf)) return false;
++    uint32_t v[2];
++    memcpy(v, sheetBuf.get(), 8);
++    nSheets = v[0];
++    sheets = reinterpret_cast<const Sheet*>(sheetBuf.get() + 8);
++    sheetStr = reinterpret_cast<const char*>(sheetBuf.get() + v[1]);
++    memcpy(v, placeBuf.get(), 8);
++    nPlaces = v[0];
++    places = reinterpret_cast<const Place*>(placeBuf.get() + 8);
++    placeStr = reinterpret_cast<const char*>(placeBuf.get() + v[1]);
++    if (!data->read(secOff[3], halves, sizeof(halves))) return false;
++    // The sheets can sit in any top folder whose name starts with Topo50 (one for each download), in /Maps or loose.
++    std::vector<std::string> root;
++    host.listRootFolders(root);
++    folders = {"/Topo50", "/Maps", "/Maps/Topo50"};
++    for (const auto& f : root) {
++      if (f.size() >= 6 && strncmp(f.c_str(), "Topo50", 6) == 0 && f != "Topo50") folders.push_back("/" + f);
++    }
++    for (int i = 1; i <= 3; ++i) folders.push_back("/Topo50/Topo50-part-" + std::to_string(i));
++    folders.push_back("");
++    sheetFolder.assign(nSheets, 0xFF);
++
++    auto f = host.open("/Maps/state.bin");
++    if (!f || f->size() != sizeof(st) || !f->read(0, &st, sizeof(st)) || st.magic != STATE_MAGIC || st.count > 40) {
++      st = {};
++      st.magic = STATE_MAGIC;
++      st.strip = 1;
++      st.x = 0;
++      view = View::Index;  // the first time: start by choosing a sheet
++      curSheet = 0;
++      for (int i = 0; i < nSheets; ++i) {
++        if (strcmp(sheets[i].code, "BQ31") == 0) curSheet = i;
++      }
++      st.x = sheets[curSheet].x + SHEET_W / 2;
++      st.y = sheets[curSheet].y + SHEET_H / 2;
++    }
++    clampView();
++  } else {
++    uint32_t n = 0;
++    if (!data->read(secOff[4], &n, 4) || n == 0 || n > 16) return false;
++    areas.resize(n);
++    if (!data->read(secOff[4] + 4, areas.data(), n * sizeof(Area))) return false;
++    if (!loadBuildings(host, buildings) || buildings.empty()) {
++      why = "There are no buildings on the reader yet";
++      return false;
++    }
++    cur = static_cast<int>(buildings.size()) - 1;
++    view = View::World;
++  }
++  why = "";
++  return true;
++}
++
++void App::save() {
++  if (mode == Mode::Topo && st.magic == STATE_MAGIC) host.write("/Maps/state.bin", &st, sizeof(st));
++}
++
++bool loadBuildings(Host& host, std::vector<Building>& out) {
++  out.clear();
++  auto f = host.open("/Maps/Buildings/books.tsv");
++  if (!f || f->size() == 0 || f->size() > 400000) return false;
++  const uint32_t n = f->size();
++  Buf<char> t(static_cast<char*>(host.alloc(n + 1)));
++  if (!t || !f->read(0, t.get(), n)) return false;
++  t.get()[n] = 0;
++  for (char* line = t.get(); line && *line;) {
++    char* next = strchr(line, '\n');
++    if (next) *next++ = 0;
++    char* col[9];
++    int c = 0;
++    for (char* p = line; c < 9;) {
++      col[c++] = p;
++      p = strchr(p, '\t');
++      if (!p) break;
++      *p++ = 0;
++    }
++    if (c == 9) {
++      Building b;
++      b.day = atoi(col[0]);
++      b.file = col[1];
++      b.size = strtoul(col[2], nullptr, 10);
++      b.lat = strtof(col[3], nullptr);
++      b.lng = strtof(col[4], nullptr);
++      b.name = col[5];
++      b.place = col[6];
++      b.year = col[7];
++      b.word = col[8];
++      while (!b.word.empty() && b.word.back() == '\r') b.word.pop_back();
++      // The name comes from the network list: a plain file name only.
++      const bool plain = !b.file.empty() && b.file.find('/') == std::string::npos &&
++                         b.file.find('\\') == std::string::npos && b.file[0] != '.' && b.file.size() < 100;
++      if (b.day > 0 && plain) out.push_back(std::move(b));
++    }
++    line = next;
++  }
++  std::sort(out.begin(), out.end(), [](const Building& a, const Building& b) { return a.day < b.day; });
++  return true;
++}
++
++// ---------------------------------------------------------------- text
++const App::Font* App::font(int size, int bold) const {
++  const uint8_t* p = fonts.get() + 4;
++  uint32_t n;
++  memcpy(&n, p, 4);
++  const auto* f = reinterpret_cast<const Font*>(p + 4);
++  for (uint32_t i = 0; i < n; ++i) {
++    if (f[i].size == size && f[i].bold == bold) return &f[i];
++  }
++  return f;
++}
++const App::Glyph* App::glyph(const Font& f, uint32_t cp) const {
++  const auto* g = reinterpret_cast<const Glyph*>(fonts.get() + 4 + f.off);
++  const auto* e = g + f.count;
++  const auto* r = std::lower_bound(g, e, cp, [](const Glyph& a, uint32_t c) { return a.cp < c; });
++  if (r != e && r->cp == cp) return r;
++  return cp == '?' ? nullptr : glyph(f, '?');
++}
++int App::width(const char* t, int size, int bold) const {
++  const Font* f = font(size, bold);
++  int w = 0;
++  while (*t) {
++    if (const Glyph* g = glyph(*f, decode(t))) w += g->adv;
++  }
++  return w;
++}
++// anchor: 0 left, 1 middle, 2 right. y is the middle of the line. Text that is too wide ends in "...".
++void App::text(Canvas& c, int x, int y, const char* t, int size, int bold, bool black, int anchor, int maxW) const {
++  const Font* f = font(size, bold);
++  uint32_t base;
++  memcpy(&base, fonts.get(), 4);
++  const uint8_t* bits = fonts.get() + 4 + base;
++  std::string cut;
++  if (width(t, size, bold) > maxW) {
++    const int dots = width("...", size, bold);
++    int w = 0;
++    const char* p = t;
++    while (*p) {
++      const char* q = p;
++      const Glyph* g = glyph(*f, decode(q));
++      if (g && w + g->adv + dots > maxW) break;
++      if (g) w += g->adv;
++      p = q;
++    }
++    cut.assign(t, p - t);
++    while (!cut.empty() && cut.back() == ' ') cut.pop_back();
++    cut += "...";
++    t = cut.c_str();
++  }
++  if (anchor) x -= anchor == 1 ? width(t, size, bold) / 2 : width(t, size, bold);
++  const int baseY = y + (f->asc - f->desc) / 2;
++  while (*t) {
++    const Glyph* g = glyph(*f, decode(t));
++    if (!g) continue;
++    const int stride = (g->w + 7) / 8;
++    const uint8_t* b = bits + g->off;
++    for (int j = 0; j < g->h; ++j) {
++      for (int i = 0; i < g->w; ++i) {
++        if (b[j * stride + (i >> 3)] & (0x80 >> (i & 7))) c.pixel(x + g->dx + i, baseY + g->dy + j, black);
++      }
++    }
++    x += g->adv;
++  }
++}
++
++// ---------------------------------------------------------------- shared parts
++bool App::background(Canvas& c, uint32_t offset) {
++  if (!data->read(offset, c.hi, PLANE)) return false;
++  memcpy(c.lo, c.hi, PLANE);
++  return true;
++}
++void App::head(Canvas& c, const char* t, const char* r) {
++  text(c, 20, 34, t, 26, 1, true, 0, 440 - (*r ? width(r, 16, 0) + 14 : 0));
++  text(c, 460, 34, r, 16, 0, true, 2);
++  c.rect(20, 60, 440, 2, true);
++}
++void App::hints(Canvas& c, const char* a, const char* b, const char* d, const char* e) {
++  const char* t[4] = {a, b, d, e};
++  c.rect(0, 758, W, H - 758, false);
++  for (int i = 0; i < 4; ++i) {
++    if (!*t[i]) continue;
++    const int x = 8 + i * 117;
++    c.round(x, 764, 113, 31, 8, true);
++    c.round(x + 2, 766, 109, 27, 6, false);
++    text(c, x + 56, 780, t[i], 17, 1, true, 1);
++  }
++}
++void App::listRow(Canvas& c, int y, int h, bool on, const char* a, const char* b, const char* r) {
++  if (on) c.round(12, y, 456, h, 10, true);
++  const int rw = *r ? width(r, 18, 0) + 14 : 0;
++  if (*b) {
++    text(c, 28, y + h / 2 - 12, a, 22, 1, !on, 0, 424 - rw);
++    text(c, 28, y + h / 2 + 16, b, 16, 0, !on, 0, 424 - rw);
++  } else {
++    text(c, 28, y + h / 2, a, 22, on, !on, 0, 424 - rw);
++  }
++  text(c, 452, y + h / 2, r, 18, 0, !on, 2);
++}
++
++// ---------------------------------------------------------------- topo: where things are
++std::unique_ptr<File> App::openSheet(int i) {
++  char name[96];
++  const auto path = [&](int f) {
++    snprintf(name, sizeof(name), "%s/Topo50 %.7s.xtch", folders[f].c_str(), sheets[i].code);
++    return name;
++  };
++  if (sheetFolder[i] == 0xFE) return nullptr;
++  if (sheetFolder[i] != 0xFF) return host.open(path(sheetFolder[i]));
++  for (size_t f = 0; f < folders.size(); ++f) {
++    if (folders[f].size() > 60 || !host.exists(path(f))) continue;
++    sheetFolder[i] = f;
++    return host.open(name);
++  }
++  sheetFolder[i] = 0xFE;
++  return nullptr;
++}
++bool App::page(File& f, int n, uint32_t& off) const {
++  uint64_t table, at;
++  if (!f.read(24, &table, 8) || table > f.size() || !f.read(static_cast<uint32_t>(table) + 16 * n, &at, 8)) return false;
++  off = static_cast<uint32_t>(at) + 22;
++  return at < f.size() && f.size() - off >= 2 * PLANE;
++}
++int App::sheetAt(int x, int y) const {  // the regular sheets stand last and win
++  for (int i = nSheets - 1; i >= 0; --i) {
++    if (x >= sheets[i].x && x < sheets[i].x + SHEET_W && y >= sheets[i].y && y < sheets[i].y + SHEET_H) return i;
++  }
++  return -1;
++}
++void App::clampView() {
++  int x0 = 1 << 30, y0 = 1 << 30, x1 = 0, y1 = 0;
++  for (int i = 0; i < nSheets; ++i) {
++    x0 = std::min<int>(x0, sheets[i].x);
++    y0 = std::min<int>(y0, sheets[i].y);
++    x1 = std::max<int>(x1, sheets[i].x + SHEET_W);
++    y1 = std::max<int>(y1, sheets[i].y + SHEET_H);
++  }
++  st.x = std::clamp<int>(st.x, x0 + W / 2, x1 - W / 2);
++  st.y = std::clamp<int>(st.y & ~7, (y0 + H / 2 + 7) & ~7, (y1 - H / 2) & ~7);
++}
++void App::centre(int x, int y, bool mark) {
++  st.x = x;
++  st.y = (y + 4) & ~7;
++  clampView();
++  marker = mark;
++  view = View::Map;
++}
++std::string App::where(int x, int y, bool sheetName) const {
++  const int s = sheetAt(x, y);
++  if (s < 0) return "Sea";
++  char b[64];
++  snprintf(b, sizeof(b), "%s %c%d", sheets[s].code, 'A' + (x - sheets[s].x) / W, 1 + (y - sheets[s].y) / H);
++  if (!sheetName) return b;
++  // Topo50 grid reference: easting and northing in units of 100 m, three figures each.
++  const int e = (1000000 + x * 5) / 100 % 1000, n = (6300000 - y * 5) / 100 % 1000;
++  snprintf(b, sizeof(b), "%s %03d %03d", sheets[s].code, e, n);
++  return b;
++}
++int App::nearestPlace(int x, int y, int limit) const {
++  int best = -1;
++  int64_t d = static_cast<int64_t>(limit) * limit;
++  for (int i = 0; i < nPlaces; ++i) {
++    const int64_t dx = places[i].x - x, dy = places[i].y - y, q = dx * dx + dy * dy;
++    if (q < d) {
++      d = q;
++      best = i;
++    }
++  }
++  return best;
++}
++// The next sheet in one direction. dx, dy: -1, 0 or 1.
++void App::nearSheet(int dx, int dy, int steps) {
++  while (steps--) {
++    const Sheet& a = sheets[curSheet];
++    int best = -1;
++    float score = 1e18f;
++    for (int i = 0; i < nSheets; ++i) {
++      const float x = (sheets[i].x - a.x) / float(SHEET_W), y = (sheets[i].y - a.y) / float(SHEET_H);
++      const float along = dx * x + dy * y, off = std::fabs(dx ? y : x);
++      if (along < 0.3f || off > along * 2.5f + 0.4f) continue;
++      const float s = along + off * 3;
++      if (s < score) {
++        score = s;
++        best = i;
++      }
++    }
++    if (best < 0) break;
++    curSheet = best;
++  }
++}
++
++// ---------------------------------------------------------------- topo: pictures
++void App::drawMap(Canvas& c, bool strip) {
++  const int left = st.x - W / 2, top = st.y - H / 2;
++  c.grey = true;
++  bool any = false, missing = false;
++  for (int i = 0; i < nSheets; ++i) {
++    const Sheet& s = sheets[i];
++    if (s.x >= left + W || s.x + SHEET_W <= left || s.y >= top + H || s.y + SHEET_H <= top) continue;
++    any = true;
++    auto f = openSheet(i);
++    if (!f) {
++      missing = true;
++      continue;
++    }
++    const int px0 = std::max(0, floorDiv(left - s.x, W)), px1 = std::min(9, floorDiv(left + W - 1 - s.x, W));
++    const int py0 = std::max(0, floorDiv(top - s.y, H)), py1 = std::min(8, floorDiv(top + H - 1 - s.y, H));
++    for (int py = py0; py <= py1; ++py) {
++      for (int px = px0; px <= px1; ++px) {
++        uint32_t off;
++        if (!page(*f, py * 10 + px, off)) {
++          missing = true;
++          continue;
++        }
++        const int ox = s.x + px * W - left, oy = s.y + py * H - top;  // the page's corner on the screen
++        const int x0 = std::max(0, ox), x1 = std::min(W, ox + W);     // columns that show
++        const int b0 = std::max(0, oy) / 8, b1 = std::min(H, oy + H) / 8, skip = (b0 * 8 - oy) / 8;
++        const int first = W - 1 - (x1 - 1 - ox), count = x1 - x0;  // columns are stored from the right
++        const uint32_t bytes = count * COL;
++        for (int plane = 0; plane < 2; ++plane) {
++          uint8_t* dst = plane ? c.lo : c.hi;
++          const uint32_t at = off + plane * PLANE + first * COL;
++          uint8_t* to = dst + (W - x1) * COL;
++          if (b0 == 0 && b1 == COL) {
++            if (!f->read(at, to, bytes)) missing = true;
++            continue;
++          }
++          Buf<uint8_t> tmp(static_cast<uint8_t*>(host.alloc(bytes)));
++          if (!tmp || !f->read(at, tmp.get(), bytes)) {
++            missing = true;
++            continue;
++          }
++          for (int k = 0; k < count; ++k) memcpy(to + k * COL + b0, tmp.get() + k * COL + skip, b1 - b0);
++        }
++      }
++    }
++  }
++  if (!any || missing) {
++    const char* t = any ? "A map sheet is missing here" : "No map here: open sea";
++    const int w = width(t, 18, 0) + 40;
++    c.round(240 - w / 2, 372, w, 56, 10, true);
++    c.round(242 - w / 2, 374, w - 4, 52, 8, false);
++    text(c, 240, 400, t, 18, 0, true, 1);
++  }
++  if (marker) {
++    for (int r = 22; r >= 14; --r) {
++      const bool ink = r <= 20 && r >= 17;
++      for (int a = 0; a < 720; ++a) {
++        const float t = a * 3.14159265f / 360;
++        c.pixel(240 + std::lround(r * std::cos(t)), 400 + std::lround(r * std::sin(t)), ink);
++      }
++    }
++  }
++  if (!strip) return;
++  c.rect(0, H - STRIP, W, STRIP, false);
++  c.rect(0, H - STRIP, W, 2, true);
++  text(c, 12, H - 16, where(st.x, st.y, false).c_str(), 17, 1, true);
++  const std::string g = where(st.x, st.y, true);
++  if (!note.empty()) {
++    text(c, 468, H - 16, note.c_str(), 16, 0, true, 2);
++  } else if (g != "Sea") {
++    text(c, 468, H - 16, ("Middle: " + g).c_str(), 16, 0, true, 2);
++  }
++}
++
++void App::drawIndex(Canvas& c) {
++  const Sheet& s = sheets[curSheet];
++  float x0 = 0, y0 = 0, x1 = 0, y1 = 0;
++  for (int tries = 0; tries < 2; ++tries) {
++    const Half& h = halves[half];
++    x0 = h.ax + s.x * h.bx;
++    x1 = h.ax + (s.x + SHEET_W) * h.bx;
++    y0 = h.ay + s.y * h.by;
++    y1 = h.ay + (s.y + SHEET_H) * h.by;
++    if (x0 >= h.x0 - 1 && x1 <= h.x1 + 1 && y0 >= h.y0 - 1 && y1 <= h.y1 + 1) break;
++    half = 1 - half;
++  }
++  background(c, secOff[3] + sizeof(halves) + half * PLANE);
++  const int a = std::lround(x0), b = std::lround(y0), w = std::lround(x1) - a, k = std::lround(y1) - b;
++  c.rect(a - 6, b - 6, w + 13, k + 13, false);
++  c.frame(a - 5, b - 5, w + 11, k + 11, 5, true);
++  c.round(20, 656, 440, 98, 10, true);
++  c.round(22, 658, 436, 94, 8, false);
++  text(c, 38, 688, s.code, 30, 1, true);
++  text(c, 38 + width(s.code, 30, 1) + 14, 688, sheetStr + s.name, 22, 0, true, 0, 392 - width(s.code, 30, 1));
++  text(c, 38, 726, sheetStr + s.info, 16, 0, true, 0, 406);
++  hints(c, "Back", "Open", "Up", "Down");
++}
++
++void App::drawSheet(Canvas& c) {
++  const Sheet& s = sheets[curSheet];
++  auto f = openSheet(curSheet);
++  uint32_t off = 0;
++  const bool ok = f && page(*f, 90, off) && f->read(off, c.hi, PLANE) && f->read(off + PLANE, c.lo, PLANE);
++  if (ok) {  // black and white only, so that the frame moves quickly: the grey becomes a pattern of dots
++    for (int x = 0; x < W; ++x) {
++      for (int b = 0; b < COL; ++b) {
++        const int i = (W - 1 - x) * COL + b;
++        c.lo[i] = c.hi[i] = c.lo[i] | (c.hi[i] & (x & 1 ? 0 : 0xAA));
++      }
++    }
++  } else {
++    c.clear();
++    text(c, 240, 400, "This sheet is not on the reader", 22, 0, true, 1);
++  }
++  const int cx = cell % 10, cy = cell / 10;
++  c.rect(0, 0, W, 57, false);
++  text(c, 10, 21, (std::string(s.code) + "  " + (sheetStr + s.name)).c_str(), 26, 1, true, 0, 460);
++  text(c, 10, 46, "Choose a screen, then press Open", 16, 0, true);
++  if (ok) {
++    const int x0 = 10 + cx * 46, y0 = 80 + std::lround(cy * 76.67f), h = 77;
++    c.frame(x0 - 3, y0 - 3, 53, h + 7, 1, false);
++    c.frame(x0 - 2, y0 - 2, 51, h + 5, 5, true);
++    c.frame(x0 + 3, y0 + 3, 41, h - 5, 1, false);
++  }
++  // the names on the chosen screen, the larger kinds first
++  std::string t;
++  const int px = s.x + cx * W, py = s.y + cy * H;
++  char lab[24];
++  snprintf(lab, sizeof(lab), "%c%d", 'A' + cx, cy + 1);
++  constexpr uint8_t ORDER[6] = {1, 0, 3, 4, 2, 5};
++  for (const uint8_t k : ORDER) {
++    for (int i = 0; i < nPlaces; ++i) {
++      const Place& p = places[i];
++      if (p.kind != k || p.x < px || p.x >= px + W || p.y < py || p.y >= py + H) continue;
++      const std::string q = t + (t.empty() ? "" : ",  ") + (placeStr + p.name);
++      if (width(q.c_str(), 16, 0) < 415) t = q;
++    }
++  }
++  c.rect(0, 772, W, 28, false);
++  text(c, 10, 785, lab, 17, 1, true);
++  text(c, 46, 785, t.empty() ? "No named places" : t.c_str(), 16, 0, true, 0, 424);
++}
++
++void App::drawMenu(Canvas& c) {
++  drawMap(c, false);
++  for (int x = 0; x < W; ++x) {  // black and white for a quick menu
++    for (int b = 0; b < 30; ++b) {
++      const int i = (W - 1 - x) * COL + b;
++      c.lo[i] = c.hi[i] = c.lo[i] | (c.hi[i] & (x & 1 ? 0 : 0xAA));
++    }
++  }
++  c.grey = false;
++  c.rect(0, 238, W, H - 238, false);
++  c.rect(0, 238, W, 3, true);
++  text(c, 24, 266, "Map menu", 26, 1, true);
++  char n[8];
++  snprintf(n, sizeof(n), "%d", st.count);
++  const std::string here = where(st.x, st.y, false);
++  const char* rows[7][2] = {{"Back to the map", ""},    {"New Zealand index", ""}, {"This sheet", here.c_str()},
++                            {"Find a place", "A to Z"}, {"Saved spots", n},        {"Save this spot", ""},
++                            {"Information strip", st.strip ? "On" : "Off"}};
++  for (int i = 0; i < 7; ++i) listRow(c, 296 + i * 62, 56, i == menuRow, rows[i][0], "", rows[i][1]);
++  text(c, 240, 744, "Maps from LINZ Topo50, CC BY 4.0, modified", 12, 0, true, 1);
++  hints(c, "Back", "Open", "Up", "Down");
++}
++
++void App::drawKinds(Canvas& c) {
++  c.clear();
++  head(c, "Find a place", "What kind?");
++  int count[7] = {};
++  for (int i = 0; i < nPlaces; ++i) ++count[places[i].kind + 1];
++  count[0] = nPlaces;
++  for (int i = 0; i < 7; ++i) {
++    char n[12];
++    snprintf(n, sizeof(n), "%d", count[i]);
++    listRow(c, 84 + i * 70, 62, i == kind, KIND_ROWS[i], "", n);
++  }
++  text(c, 28, 604, "In the list, the side buttons jump", 18, 0, true);
++  text(c, 28, 630, "through the alphabet. Hold them to", 18, 0, true);
++  text(c, 28, 656, "jump a whole letter.", 18, 0, true);
++  text(c, 28, 700, "Mount Cook is under C, and Lake", 16, 0, true);
++  text(c, 28, 722, "Wanaka is under W.", 16, 0, true);
++  hints(c, "Back", "Open", "Up", "Down");
++}
++
++void App::startPlaces() {
++  filtered.clear();
++  filtered.reserve(kind ? nPlaces / 2 : nPlaces);
++  for (int i = 0; i < nPlaces; ++i) {
++    if (!kind || places[i].kind == kind - 1) filtered.push_back(i);
++  }
++  row = 0;
++  view = View::Places;
++}
++
++void App::drawPlaces(Canvas& c) {
++  c.clear();
++  const int n = filtered.size();
++  if (!n) return;
++  const char* k = places[filtered[row]].key;
++  const char now[3] = {static_cast<char>(k[0] - 32), k[1], 0};
++  head(c, KIND_ROWS[kind], now);
++  const int top = std::clamp(row - 4, 0, std::max(0, n - ROWS_SHOWN));
++  for (int i = 0; i < ROWS_SHOWN && top + i < n; ++i) {
++    const Place& p = places[filtered[top + i]];
++    const int y = 74 + i * ROW_H;
++    const bool on = top + i == row;
++    if (on) c.round(12, y, 430, 68, 10, true);
++    text(c, 28, y + 22, placeStr + p.name, 22, 1, !on, 0, 402);
++    char b[64];
++    snprintf(b, sizeof(b), "%s     %s", KINDS[p.kind], where(p.x, p.y, false).c_str());
++    text(c, 28, y + 50, b, 16, 0, !on);
++  }
++  for (int i = 0; i < 26; ++i) {
++    const char a[2] = {static_cast<char>('A' + i), 0};
++    const int y = 86 + i * 25;
++    const bool on = a[0] == now[0];
++    if (on) c.disc(460, y, 12, true);
++    text(c, 460, y, a, 13, 1, !on, 1);
++  }
++  hints(c, "Back", "Open", "Up", "Down");
++}
++
++void App::drawSpots(Canvas& c) {
++  c.clear();
++  head(c, "Saved spots", st.count ? "Hold Open to remove" : "");
++  if (!st.count) {
++    text(c, 28, 110, "Nothing saved yet. On the map, open", 18, 0, true);
++    text(c, 28, 138, "the menu and choose Save this spot.", 18, 0, true);
++  }
++  const int top = std::clamp(spotRow - 4, 0, std::max(0, st.count - ROWS_SHOWN));
++  for (int i = 0; i < ROWS_SHOWN && top + i < st.count; ++i) {
++    const Spot& s = st.spots[top + i];
++    listRow(c, 74 + i * ROW_H, 68, top + i == spotRow, s.name, where(s.x, s.y, true).c_str());
++  }
++  hints(c, "Back", st.count ? "Open" : "", st.count ? "Up" : "", st.count ? "Down" : "");
++}
++
++// ---------------------------------------------------------------- buildings
++bool App::dot(const Area& a, const Building& b, float& x, float& y) const {
++  x = a.x0 + (b.lng - a.l0) / (a.l1 - a.l0) * (a.x1 - a.x0);
++  y = a.y0 + (a.b1 - b.lat) / (a.b1 - a.b0) * (a.y1 - a.y0);
++  return x > a.x0 && x < a.x1 && y > a.y0 && y < a.y1;
++}
++int App::areaOf(const Building& b) const {
++  float best = 1e9f, x, y;
++  int r = 1;
++  for (size_t i = 1; i < areas.size(); ++i) {  // the region where the building stands nearest the middle
++    if (!dot(areas[i], b, x, y)) continue;
++    const float d = std::hypot((x - 240) / 230, (y - 354) / 282);
++    if (d < best) {
++      best = d;
++      r = i;
++    }
++  }
++  return r;
++}
++void App::layoutDots(const Area& a, std::vector<int>& ids, std::vector<float>& xs, std::vector<float>& ys) const {
++  for (size_t i = 0; i < buildings.size(); ++i) {
++    float x, y;
++    if (!dot(a, buildings[i], x, y)) continue;
++    ids.push_back(i);
++    xs.push_back(x);
++    ys.push_back(y);
++  }
++  // Numbers that would cover each other move apart.
++  for (int pass = 0; pass < 150; ++pass) {
++    bool moved = false;
++    for (size_t i = 0; i < ids.size(); ++i) {
++      for (size_t j = 0; j < i; ++j) {
++        float dx = xs[i] - xs[j], dy = ys[i] - ys[j];
++        const float e = std::hypot(dx, dy);
++        if (e >= 26) continue;
++        if (e < 0.5f) {
++          dx = 0.6f;
++          dy = 0.8f;
++        }
++        const float k = (26.2f - e) / 2 / std::max(e, 1.0f);
++        xs[i] += dx * k;
++        ys[i] += dy * k;
++        xs[j] -= dx * k;
++        ys[j] -= dy * k;
++        moved = true;
++      }
++    }
++    for (size_t i = 0; i < ids.size(); ++i) {
++      xs[i] = std::clamp(xs[i], a.x0 + 14, a.x1 - 14);
++      ys[i] = std::clamp(ys[i], a.y0 + 14, a.y1 - 14);
++    }
++    if (!moved) break;
++  }
++}
++void App::nearDot(int dx, int dy) {
++  std::vector<int> ids;
++  std::vector<float> xs, ys;
++  layoutDots(areas[area], ids, xs, ys);
++  float cx = 240, cy = 354, score = 1e18f;
++  for (size_t i = 0; i < ids.size(); ++i) {
++    if (ids[i] == cur) {
++      cx = xs[i];
++      cy = ys[i];
++    }
++  }
++  int best = -1;
++  for (size_t i = 0; i < ids.size(); ++i) {
++    if (ids[i] == cur) continue;
++    const float x = xs[i] - cx, y = ys[i] - cy, along = dx * x + dy * y, off = std::fabs(dx ? y : x);
++    if (along < 2) continue;
++    const float s = along + off * 2;
++    if (s < score) {
++      score = s;
++      best = ids[i];
++    }
++  }
++  if (best >= 0) cur = best;
++}
++void App::card(Canvas& c, const Building& b, int y) {
++  c.round(20, y, 440, 104, 10, true);
++  c.round(22, y + 2, 436, 100, 8, false);
++  char t[160];
++  snprintf(t, sizeof(t), "%s, %s", b.place.c_str(), b.year.c_str());
++  text(c, 38, y + 27, b.name.c_str(), 22, 1, true, 0, 404);
++  text(c, 38, y + 55, t, 18, 0, true, 0, 404);
++  snprintf(t, sizeof(t), "Day %d.  %s", b.day, b.word.c_str());
++  text(c, 38, y + 82, t, 16, 0, true, 0, 404);
++}
++void App::drawWorld(Canvas& c) {
++  background(c, secOff[4] + 4 + areas.size() * sizeof(Area));
++  char n[32];
++  snprintf(n, sizeof(n), "%d buildings", static_cast<int>(buildings.size()));
++  text(c, 460, 34, n, 16, 0, true, 2);
++  float x, y;
++  for (const auto& b : buildings) {
++    if (!dot(areas[0], b, x, y)) continue;
++    c.disc(std::lround(x), std::lround(y), 6, false);
++    c.disc(std::lround(x), std::lround(y), 5, true);
++  }
++  const Building& b = buildings[cur];
++  if (dot(areas[0], b, x, y)) {
++    const int a = std::lround(x), d = std::lround(y);
++    c.disc(a, d, 13, true);
++    c.disc(a, d, 10, false);
++    c.disc(a, d, 6, true);
++  }
++  card(c, b, 346);
++  const bool newest = cur == static_cast<int>(buildings.size()) - 1;
++  const char* rows[4][2] = {{newest ? "Read the newest building" : "Read this building", ""},
++                            {"Closer in", areas[areaOf(b)].name},
++                            {"List by day", ""},
++                            {"List by word", ""}};
++  for (int i = 0; i < 4; ++i) listRow(c, 466 + i * 60, 54, i == worldRow, rows[i][0], "", rows[i][1]);
++  text(c, 240, 730, "Side buttons: earlier and later buildings", 16, 0, true, 1);
++  hints(c, "Back", "Open", "Up", "Down");
++}
++void App::drawRegion(Canvas& c) {
++  background(c, secOff[4] + 4 + areas.size() * sizeof(Area) + area * PLANE);
++  std::vector<int> ids;
++  std::vector<float> xs, ys;
++  layoutDots(areas[area], ids, xs, ys);
++  for (int pass = 0; pass < 2; ++pass) {
++    for (size_t i = 0; i < ids.size(); ++i) {
++      if ((ids[i] == cur) != (pass == 1)) continue;
++      const int x = std::lround(xs[i]), y = std::lround(ys[i]);
++      if (pass) {
++        c.disc(x, y, 20, false);
++        c.disc(x, y, 18, true);
++        c.disc(x, y, 14, false);
++      }
++      c.disc(x, y, 13, false);
++      c.disc(x, y, 12, true);
++      char n[8];
++      snprintf(n, sizeof(n), "%d", buildings[ids[i]].day);
++      text(c, x, y, n, buildings[ids[i]].day > 99 ? 12 : 13, buildings[ids[i]].day > 99 ? 0 : 1, false, 1);
++    }
++  }
++  card(c, buildings[cur], 646);
++  hints(c, "Back", "Read", "Up", "Down");
++}
++void App::sortBuildings(bool words) {
++  order.resize(buildings.size());
++  for (size_t i = 0; i < order.size(); ++i) order[i] = i;
++  if (words) {
++    std::sort(order.begin(), order.end(), [this](uint16_t a, uint16_t b) {
++      return strcasecmp(buildings[a].word.c_str(), buildings[b].word.c_str()) < 0;
++    });
++  } else {
++    std::reverse(order.begin(), order.end());
++  }
++  row = 0;
++  for (size_t i = 0; i < order.size(); ++i) {
++    if (order[i] == cur) row = i;
++  }
++  view = words ? View::Words : View::Days;
++}
++void App::drawBuildings(Canvas& c) {
++  c.clear();
++  const bool words = view == View::Words;
++  char n[32];
++  snprintf(n, sizeof(n), "%d of %d", row + 1, static_cast<int>(order.size()));
++  head(c, words ? "Words" : "By day", n);
++  const int top = std::clamp(row - 4, 0, std::max<int>(0, order.size() - ROWS_SHOWN));
++  for (int i = 0; i < ROWS_SHOWN && top + i < static_cast<int>(order.size()); ++i) {
++    const Building& b = buildings[order[top + i]];
++    char t[160];
++    if (words) {
++      std::string w = b.word;
++      if (!w.empty() && w[0] >= 'a' && w[0] <= 'z') w[0] -= 32;
++      snprintf(t, sizeof(t), "%s, %s", b.name.c_str(), b.year.c_str());
++      listRow(c, 74 + i * ROW_H, 68, top + i == row, w.c_str(), t);
++    } else {
++      char d[12];
++      snprintf(d, sizeof(d), "%d", b.day);
++      snprintf(t, sizeof(t), "%s, %s", b.place.c_str(), b.year.c_str());
++      listRow(c, 74 + i * ROW_H, 68, top + i == row, b.name.c_str(), t, d);
++    }
++  }
++  hints(c, "Back", "Read", "Up", "Down");
++}
++Act App::openBuilding() {
++  openPath = std::string(BOOKS) + "/" + buildings[cur].file;
++  if (host.exists(openPath.c_str())) return Act::OpenFile;
++  note = "missing";
++  return Act::Redraw;
++}
++
++// ---------------------------------------------------------------- the whole
++void App::draw(Canvas& c) {
++  c.clear();
++  switch (view) {
++    case View::Map: drawMap(c, st.strip); break;
++    case View::Menu: drawMenu(c); break;
++    case View::Index: drawIndex(c); break;
++    case View::Sheet: drawSheet(c); break;
++    case View::Kinds: drawKinds(c); break;
++    case View::Places: drawPlaces(c); break;
++    case View::Spots: drawSpots(c); break;
++    case View::World: drawWorld(c); break;
++    case View::Region: drawRegion(c); break;
++    case View::Days:
++    case View::Words: drawBuildings(c); break;
++  }
++  if (mode == Mode::Buildings && !note.empty()) {
++    c.round(30, 330, 420, 116, 12, true);
++    c.round(33, 333, 414, 110, 10, false);
++    text(c, 240, 366, "This one isn't on the reader yet", 18, 0, true, 1);
++    text(c, 240, 394, "It comes when the reader goes to sleep", 16, 0, true, 1);
++    text(c, 240, 416, "near a Wi-Fi network it knows", 16, 0, true, 1);
++  }
++}
++
++Act App::key(Key k, bool held) {
++  const std::string was = note;
++  note.clear();
++  if (mode == Mode::Topo) return keyTopo(k, held);
++  if (!was.empty()) return Act::Redraw;
++  return keyBuildings(k, held);
++}
++
++Act App::keyTopo(Key k, bool held) {
++  const int dx = k == Key::Left ? -1 : k == Key::Right ? 1 : 0, dy = k == Key::Up ? -1 : k == Key::Down ? 1 : 0;
++  const bool ok = k == Key::Ok, back = k == Key::Back;
++  switch (view) {
++    case View::Map: {
++      if (back) return Act::Exit;
++      if (ok) {
++        view = View::Menu;
++        menuRow = 0;
++        return Act::Redraw;
++      }
++      const int x = st.x, y = st.y;
++      st.x += dx * (held ? W : W / 2);
++      st.y += dy * (held ? H : H / 2);
++      clampView();
++      if (x == st.x && y == st.y) return Act::None;
++      marker = false;
++      return Act::Redraw;
++    }
++    case View::Menu:
++      if (dy) {
++        menuRow = mod(menuRow + dy, 7);
++      } else if (back) {
++        view = View::Map;
++      } else if (ok) {
++        const int s = sheetAt(st.x, st.y);
++        switch (menuRow) {
++          case 0: view = View::Map; break;
++          case 1:
++          case 2:
++            if (s >= 0) {
++              curSheet = s;
++              cell = (st.y - sheets[s].y) / H * 10 + (st.x - sheets[s].x) / W;
++            }
++            view = menuRow == 1 || s < 0 ? View::Index : View::Sheet;
++            break;
++          case 3: view = View::Kinds; break;
++          case 4:
++            view = View::Spots;
++            spotRow = 0;
++            break;
++          case 5: {
++            view = View::Map;
++            if (st.count >= 40) {
++              note = "Full: remove a saved spot first";
++              break;
++            }
++            Spot& p = st.spots[st.count++];
++            p = {};
++            p.x = st.x;
++            p.y = st.y;
++            const int n = nearestPlace(st.x, st.y, 800);  // within 4 km
++            std::string name = n >= 0 ? placeStr + places[n].name : where(st.x, st.y, false);
++            while (name.size() > sizeof(p.name) - 1) {
++              do name.pop_back();
++              while (!name.empty() && (name.back() & 0xC0) == 0x80);
++            }
++            if (!name.empty() && (name.back() & 0xC0) == 0xC0) name.pop_back();
++            memcpy(p.name, name.c_str(), name.size());
++            note = "Spot saved";
++            save();
++            break;
++          }
++          case 6:
++            st.strip = !st.strip;
++            view = View::Map;
++            break;
++        }
++      } else {
++        return Act::None;
++      }
++      return Act::Redraw;
++    case View::Index:
++      if (back) {
++        view = View::Map;
++      } else if (ok) {
++        view = View::Sheet;
++        cell = 44;
++      } else {
++        const int before = curSheet;
++        nearSheet(dx, dy, held ? 4 : 1);
++        if (before == curSheet) return Act::None;
++      }
++      return Act::Redraw;
++    case View::Sheet:
++      if (back) {
++        view = View::Index;
++      } else if (ok) {
++        const Sheet& s = sheets[curSheet];
++        centre(s.x + cell % 10 * W + W / 2, s.y + cell / 10 * H + H / 2, false);
++      } else {
++        const int n = held ? 3 : 1;
++        const int x = std::clamp(cell % 10 + dx * n, 0, 9), y = std::clamp(cell / 10 + dy * n, 0, 8);
++        if (y * 10 + x == cell) return Act::None;
++        cell = y * 10 + x;
++      }
++      return Act::Redraw;
++    case View::Kinds:
++      if (back) {
++        view = View::Menu;
++      } else if (ok) {
++        startPlaces();
++      } else if (dy) {
++        kind = mod(kind + dy, 7);
++      } else {
++        return Act::None;
++      }
++      return Act::Redraw;
++    case View::Places: {
++      const int n = filtered.size();
++      if (back) {
++        view = View::Kinds;
++      } else if (ok) {
++        const Place& p = places[filtered[row]];
++        centre(p.x, p.y, true);
++      } else if (dy) {
++        row = held ? std::clamp(row + dy * ROWS_SHOWN, 0, n - 1) : mod(row + dy, n);
++      } else {
++        // The next group with other first letters: two letters for a press, one for a hold.
++        const int len = held ? 1 : 2;
++        const auto same = [&](int a, int b) {
++          return memcmp(places[filtered[a]].key, places[filtered[b]].key, len) == 0;
++        };
++        int r = row;
++        if (dx > 0) {
++          while (r < n && same(r, row)) ++r;
++          if (r == n) r = 0;
++        } else {
++          if (r > 0 && same(r - 1, r)) {
++            // first to the start of this group
++          } else {
++            r = r > 0 ? r - 1 : n - 1;
++          }
++          while (r > 0 && same(r - 1, r)) --r;
++        }
++        row = r;
++      }
++      return Act::Redraw;
++    }
++    case View::Spots:
++      if (back) {
++        view = View::Menu;
++      } else if (!st.count) {
++        return Act::None;
++      } else if (ok && held) {
++        for (int i = spotRow; i + 1 < st.count; ++i) st.spots[i] = st.spots[i + 1];
++        st.spots[--st.count] = {};
++        spotRow = std::max(0, std::min<int>(spotRow, st.count - 1));
++        save();
++      } else if (ok) {
++        centre(st.spots[spotRow].x, st.spots[spotRow].y, true);
++      } else if (dy) {
++        spotRow = mod(spotRow + dy, st.count);
++      } else {
++        return Act::None;
++      }
++      return Act::Redraw;
++    default: return Act::None;
++  }
++}
++
++Act App::keyBuildings(Key k, bool held) {
++  const int dx = k == Key::Left ? -1 : k == Key::Right ? 1 : 0, dy = k == Key::Up ? -1 : k == Key::Down ? 1 : 0;
++  const bool ok = k == Key::Ok, back = k == Key::Back;
++  const int n = buildings.size();
++  switch (view) {
++    case View::World:
++      if (back) return Act::Exit;
++      if (dx) {
++        cur = held ? std::clamp(cur + dx * 10, 0, n - 1) : mod(cur + dx, n);
++      } else if (dy) {
++        worldRow = mod(worldRow + dy, 4);
++      } else if (worldRow == 0) {
++        return openBuilding();
++      } else if (worldRow == 1) {
++        area = areaOf(buildings[cur]);
++        view = View::Region;
++      } else {
++        sortBuildings(worldRow == 3);
++      }
++      return Act::Redraw;
++    case View::Region:
++      if (back) {
++        view = View::World;
++      } else if (ok) {
++        return openBuilding();
++      } else {
++        const int before = cur;
++        nearDot(dx, dy);
++        if (before == cur) return Act::None;
++      }
++      return Act::Redraw;
++    default:
++      if (back) {
++        view = View::World;
++      } else if (ok) {
++        cur = order[row];
++        return openBuilding();
++      } else {
++        const int d = dy ? dy * (held ? ROWS_SHOWN : 1) : dx * ROWS_SHOWN;
++        row = dy && !held ? mod(row + d, n) : std::clamp(row + d, 0, n - 1);
++        cur = order[row];
++      }
++      return Act::Redraw;
++  }
++}
++
++}  // namespace kmaps
+diff --git a/src/activities/maps/KMaps.h b/src/activities/maps/KMaps.h
+new file mode 100644
+index 0000000..cba742b
+--- /dev/null
++++ b/src/activities/maps/KMaps.h
+@@ -0,0 +1,185 @@
++#pragma once
++// Topo map and "Building a Day" screens. No device code in here: files come through Host, pictures go out
++// through Canvas, so the same source runs on the reader and in the desktop test.
++#include <cstddef>
++#include <cstdint>
++#include <memory>
++#include <string>
++#include <vector>
++
++namespace kmaps {
++
++constexpr int W = 480, H = 800, COL = H / 8, PLANE = W * COL;
++
++struct Free {
++  void operator()(void* p) const;
++};
++template <class T>
++using Buf = std::unique_ptr<T[], Free>;
++
++class File {
++ public:
++  virtual ~File() = default;
++  virtual uint32_t size() = 0;
++  virtual bool read(uint32_t offset, void* out, uint32_t length) = 0;
++};
++
++class Host {
++ public:
++  virtual ~Host() = default;
++  virtual std::unique_ptr<File> open(const char* path) = 0;
++  virtual bool exists(const char* path) = 0;
++  virtual bool write(const char* path, const void* data, uint32_t length) = 0;
++  virtual void listRootFolders(std::vector<std::string>& out) = 0;
++  virtual void* alloc(size_t bytes) = 0;  // nullptr when there is no room
++};
++
++// Two bit planes in the panel's own layout: columns from the right, 100 bytes each, top pixel in the top bit.
++// Level = 2 * hi + lo: 0 white, 1 dark grey, 2 light grey, 3 black.
++class Canvas {
++ public:
++  uint8_t* hi = nullptr;
++  uint8_t* lo = nullptr;
++  bool grey = false;  // false: only black and white, so the quick screen update is enough
++  void clear();
++  void rect(int x, int y, int w, int h, bool black);
++  void frame(int x, int y, int w, int h, int t, bool black);
++  void round(int x, int y, int w, int h, int r, bool black);
++  void disc(int cx, int cy, int r, bool black);
++  void pixel(int x, int y, bool black);
++};
++
++enum class Key : uint8_t { Back, Ok, Left, Right, Up, Down };
++enum class Act : uint8_t { None, Redraw, Exit, OpenFile };
++enum class Mode : uint8_t { Topo, Buildings };
++
++constexpr char ROOT[] = "/Maps";
++constexpr char BOOKS[] = "/Maps/Buildings";
++
++struct Building {
++  int day = 0;
++  uint32_t size = 0;
++  float lat = 0, lng = 0;
++  std::string file, name, place, year, word;
++};
++bool loadBuildings(Host& host, std::vector<Building>& out);
++
++class App {
++ public:
++  App(Host& host, Mode mode) : host(host), mode(mode) {}
++  bool begin();  // false: message() says why
++  const char* message() const { return why; }
++  Act key(Key key, bool held);
++  void draw(Canvas& c);
++  void save();
++  const std::string& filePath() const { return openPath; }
++
++ private:
++  enum class View : uint8_t { Map, Menu, Index, Sheet, Kinds, Places, Spots, World, Region, Days, Words };
++  struct Sheet {
++    char code[8];
++    int32_t x, y;
++    uint32_t name, info;
++  };
++  struct Place {
++    int32_t x, y;
++    uint32_t name;
++    char key[2];
++    uint8_t kind, pad;
++  };
++  struct Glyph {
++    uint32_t cp, off;
++    uint8_t w, h;
++    int8_t dx, dy;
++    uint8_t adv, pad[3];
++  };
++  struct Font {
++    uint16_t size, bold, asc, desc;
++    uint32_t count, off;
++  };
++  struct Half {
++    float ax, bx, ay, by, x0, y0, x1, y1;
++  };
++  struct Area {
++    char name[28];
++    float l0, l1, b0, b1, x0, y0, x1, y1;
++  };
++  struct Spot {
++    int32_t x, y;
++    char name[40];
++  };
++  struct State {
++    uint32_t magic;
++    int32_t x, y;  // middle of the screen
++    uint8_t strip, count, pad[2];
++    Spot spots[40];
++  };
++  static_assert(sizeof(Sheet) == 24 && sizeof(Place) == 16 && sizeof(Glyph) == 16 && sizeof(Font) == 16, "file layout");
++
++  Host& host;
++  Mode mode;
++  const char* why = "";
++  std::string openPath;
++  std::unique_ptr<File> data;
++  uint32_t secOff[5] = {}, secLen[5] = {};
++  Buf<uint8_t> fonts, sheetBuf, placeBuf;
++  const Sheet* sheets = nullptr;
++  const Place* places = nullptr;
++  const char *sheetStr = nullptr, *placeStr = nullptr;
++  int nSheets = 0, nPlaces = 0;
++  Half halves[2] = {};
++  std::vector<Area> areas;
++  std::vector<std::string> folders;
++  std::vector<uint8_t> sheetFolder;
++  std::vector<uint16_t> filtered;
++  std::vector<Building> buildings;
++  std::vector<uint16_t> order;
++  State st = {};
++  View view = View::Map;
++  int menuRow = 0, half = 0, curSheet = 0, cell = 0, kind = 0, row = 0, spotRow = 0, cur = 0, worldRow = 0, area = 0;
++  bool marker = false;
++  std::string note;
++
++  bool section(int i, Buf<uint8_t>& out);
++  // text
++  const Font* font(int size, int bold) const;
++  const Glyph* glyph(const Font& f, uint32_t cp) const;
++  int width(const char* t, int size, int bold) const;
++  void text(Canvas& c, int x, int y, const char* t, int size, int bold, bool black, int anchor = 0, int maxW = 9999) const;
++  // topo
++  std::unique_ptr<File> openSheet(int i);
++  bool page(File& f, int n, uint32_t& off) const;
++  int sheetAt(int x, int y) const;
++  void nearSheet(int dx, int dy, int steps);
++  void drawMap(Canvas& c, bool strip);
++  void drawIndex(Canvas& c);
++  void drawSheet(Canvas& c);
++  void drawMenu(Canvas& c);
++  void drawKinds(Canvas& c);
++  void drawPlaces(Canvas& c);
++  void drawSpots(Canvas& c);
++  void startPlaces();
++  void centre(int x, int y, bool mark);
++  void clampView();
++  std::string where(int x, int y, bool sheetName) const;
++  int nearestPlace(int x, int y, int limit) const;
++  bool background(Canvas& c, uint32_t offset);
++  void head(Canvas& c, const char* t, const char* r = "");
++  void hints(Canvas& c, const char* a, const char* b, const char* d, const char* e);
++  void listRow(Canvas& c, int y, int h, bool on, const char* a, const char* b, const char* r = "");
++  // buildings
++  bool dot(const Area& a, const Building& b, float& x, float& y) const;
++  void layoutDots(const Area& a, std::vector<int>& ids, std::vector<float>& xs, std::vector<float>& ys) const;
++  void nearDot(int dx, int dy);
++  int areaOf(const Building& b) const;
++  void drawWorld(Canvas& c);
++  void drawRegion(Canvas& c);
++  void drawBuildings(Canvas& c);
++  void card(Canvas& c, const Building& b, int y);
++  void sortBuildings(bool words);
++  Act openBuilding();
++  Act keyTopo(Key k, bool held);
++  Act keyBuildings(Key k, bool held);
++};
++
++}  // namespace kmaps
+diff --git a/src/activities/maps/MapsActivity.cpp b/src/activities/maps/MapsActivity.cpp
+new file mode 100644
+index 0000000..f56bae0
+--- /dev/null
++++ b/src/activities/maps/MapsActivity.cpp
+@@ -0,0 +1,250 @@
++#include "MapsActivity.h"
++
++#include <GfxRenderer.h>
++#include <HalDisplay.h>
++#include <HalStorage.h>
++#include <Memory.h>
++#include <TrustedTime.h>
++
++#include <algorithm>
++#include <cstdlib>
++#include <cstring>
++
++#include "CrossPointSettings.h"
++#include "activities/reader/ReaderUtils.h"
++#include "fontIds.h"
++#include "network/HttpDownloader.h"
++
++namespace {
++constexpr char RESUME_FILE[] = "/Maps/open.txt";
++constexpr char CHECKED_FILE[] = "/Maps/Buildings/checked.txt";
++constexpr unsigned long HOLD_MS = 500;
++
++class SdFile final : public kmaps::File {
++  HalFile file;
++  uint32_t length;
++
++ public:
++  explicit SdFile(HalFile&& f) : file(std::move(f)), length(file.size()) {}
++  uint32_t size() override { return length; }
++  bool read(uint32_t offset, void* out, uint32_t n) override {
++    return file.seek(offset) && file.read(out, n) == static_cast<int>(n);
++  }
++};
++
++class SdHost final : public kmaps::Host {
++ public:
++  std::unique_ptr<kmaps::File> open(const char* path) override {
++    HalFile f;
++    if (!Storage.exists(path) || !Storage.openFileForRead("MAPS", path, f) || f.isDirectory()) return nullptr;
++    return makeUniqueNoThrow<SdFile>(std::move(f));
++  }
++  bool exists(const char* path) override { return Storage.exists(path); }
++  bool write(const char* path, const void* data, uint32_t n) override {
++    const std::string tmp = std::string(path) + ".tmp";
++    {
++      HalFile f;
++      if (!Storage.openFileForWrite("MAPS", tmp, f)) return false;
++      if (f.write(data, n) != n) return false;
++      f.close();
++    }
++    return Storage.replaceFile(tmp.c_str(), path);
++  }
++  void listRootFolders(std::vector<std::string>& out) override {
++    HalFile root = Storage.open("/");
++    if (!root) return;
++    char name[128];
++    for (HalFile e = root.openNextFile(); e; e = root.openNextFile()) {
++      if (!e.isDirectory()) continue;
++      name[0] = 0;
++      e.getName(name, sizeof(name));
++      out.emplace_back(name);
++    }
++  }
++  void* alloc(size_t n) override { return malloc(n); }
++};
++}  // namespace
++
++MapsActivity::MapsActivity(GfxRenderer& renderer, MappedInputManager& mappedInput, const kmaps::Mode mode)
++    : Activity(mode == kmaps::Mode::Topo ? "Maps" : "Buildings", renderer, mappedInput), mode(mode) {}
++MapsActivity::~MapsActivity() = default;
++
++void MapsActivity::onEnter() {
++  Activity::onEnter();
++  renderer.setOrientation(GfxRenderer::Orientation::Portrait);
++  planes.reset(static_cast<uint8_t*>(malloc(2 * kmaps::PLANE)));
++  host = makeUniqueNoThrow<SdHost>();
++  if (host) app = makeUniqueNoThrow<kmaps::App>(*host, mode);
++  if (planes && app) {
++    canvas.hi = planes.get();
++    canvas.lo = planes.get() + kmaps::PLANE;
++    ready = app->begin();
++  }
++  requestUpdate();
++}
++
++void MapsActivity::save() {
++  if (ready) app->save();
++}
++void MapsActivity::onExit() {
++  save();
++  Activity::onExit();
++}
++void MapsActivity::prepareForSleep() {
++  save();
++  if (ready) host->write(RESUME_FILE, mode == kmaps::Mode::Topo ? "topo" : "day", mode == kmaps::Mode::Topo ? 4 : 3);
++}
++
++bool MapsActivity::takeResume(kmaps::Mode& mode) {
++  if (!Storage.exists(RESUME_FILE)) return false;
++  char b[2] = {};
++  {
++    HalFile f;
++    if (Storage.openFileForRead("MAPS", RESUME_FILE, f)) f.read(b, 1);
++  }
++  Storage.remove(RESUME_FILE);
++  mode = b[0] == 'd' ? kmaps::Mode::Buildings : kmaps::Mode::Topo;
++  return b[0] == 'd' || b[0] == 't';
++}
++
++void MapsActivity::loop() {
++  using B = MappedInputManager::Button;
++  if (!ready) {
++    if (mappedInput.wasReleased(B::Back) || mappedInput.wasReleased(B::Confirm)) onGoHome();
++    return;
++  }
++  // The two side buttons go left and right, the two on the right below the screen go up and down.
++  const bool swapped = SETTINGS.sideButtonLayout == CrossPointSettings::NEXT_PREV;
++  const std::pair<B, kmaps::Key> keys[] = {
++      {B::Back, kmaps::Key::Back},
++      {B::Confirm, kmaps::Key::Ok},
++      {swapped ? B::Down : B::Up, kmaps::Key::Left},
++      {swapped ? B::Up : B::Down, kmaps::Key::Right},
++      {B::Left, kmaps::Key::Up},
++      {B::Right, kmaps::Key::Down},
++  };
++  for (const auto& [button, key] : keys) {
++    const bool held = mappedInput.wasLongPressed(button, HOLD_MS);
++    if (!held && !mappedInput.wasReleased(button)) continue;
++    kmaps::Act act;
++    std::string path;
++    {
++      RenderLock lock(*this);
++      act = app->key(key, held);
++      path = app->filePath();
++    }
++    if (act == kmaps::Act::Redraw) requestUpdate();
++    if (act == kmaps::Act::Exit) onGoHome();
++    if (act == kmaps::Act::OpenFile) onSelectBook(path);
++    return;
++  }
++}
++
++void MapsActivity::render(RenderLock&&) {
++  if (!ready) {
++    renderer.clearScreen();
++    renderer.drawCenteredText(UI_12_FONT_ID, 380, app && *app->message() ? app->message() : "Not enough memory", true);
++    renderer.displayBuffer(HalDisplay::HALF_REFRESH);
++    return;
++  }
++  app->draw(canvas);
++  show();
++}
++
++// The canvas has the panel's own layout (480 rows of 100 bytes), so the planes can go over as they are.
++void MapsActivity::show() {
++  static_assert(kmaps::PLANE == 48000);
++  uint8_t* fb = renderer.getFrameBuffer();
++  if (!fb || renderer.getBufferSize() != static_cast<size_t>(kmaps::PLANE)) return;
++  const auto base = [&] {
++    for (int i = 0; i < kmaps::PLANE; ++i) fb[i] = ~(canvas.hi[i] | canvas.lo[i]);
++  };
++  // A thorough refresh now and then clears what is left of earlier pictures.
++  const bool clean = updates <= 0;
++  if (clean) updates = std::max(1, static_cast<int>(SETTINGS.getRefreshFrequency()));
++  --updates;
++  base();
++  if (!canvas.grey) {
++    renderer.displayBuffer(clean ? HalDisplay::HALF_REFRESH : HalDisplay::FAST_REFRESH);
++    return;
++  }
++  // The same steps as a page of an XTC book with four greys (XtcReaderActivity).
++  const ReaderUtils::ReaderRefreshScope readerRefresh;
++  if (clean) {
++    if (renderer.grayscaleCapabilities().base == HalDisplay::GrayscaleBase::Combined) {
++      renderer.displayGrayscaleBase(HalDisplay::HALF_REFRESH);
++    } else {
++      renderer.displayBuffer(HalDisplay::HALF_REFRESH);
++      renderer.preconditionGrayscale();
++    }
++  } else {
++    renderer.displayGrayscaleBase(HalDisplay::FAST_REFRESH);
++  }
++  for (int i = 0; i < kmaps::PLANE; ++i) fb[i] = ~canvas.hi[i] & canvas.lo[i];
++  renderer.copyGrayscaleLsbBuffers();
++  for (int i = 0; i < kmaps::PLANE; ++i) fb[i] = canvas.hi[i] ^ canvas.lo[i];
++  renderer.copyGrayscaleMsbBuffers();
++  renderer.displayGrayBuffer();
++  base();
++  renderer.cleanupGrayscaleWithFrameBuffer();
++}
++
++// ---------------------------------------------------------------- the daily book
++namespace dailybooks {
++namespace {
++constexpr char SOURCE[] = "https://raw.githubusercontent.com/patkelly999/nz-topo-reader/building/";
++constexpr int64_t EVERY_S = 6 * 3600;
++}  // namespace
++
++bool due() {
++  if (!Storage.exists(kmaps::BOOKS)) return false;  // only on a reader that has the Maps folder
++  const int64_t now = trustedtime::trustedNow();
++  HalFile f;
++  if (now == 0 || !Storage.exists(CHECKED_FILE) || !Storage.openFileForRead("MAPS", CHECKED_FILE, f)) return true;
++  char b[24] = {};
++  f.read(b, sizeof(b) - 1);
++  const int64_t last = strtoll(b, nullptr, 10);
++  return last > now || now - last >= EVERY_S;
++}
++
++void sync() {
++  SdHost host;
++  const std::string dir = std::string(kmaps::BOOKS) + "/";
++  const std::string part = dir + "new.part";
++  std::vector<kmaps::Building> before, after;
++  kmaps::loadBuildings(host, before);
++  if (HttpDownloader::downloadToFile(std::string(SOURCE) + "books.tsv", part) != HttpDownloader::OK) {
++    Storage.remove(part.c_str());
++    return;
++  }
++  const std::string list = dir + "books.tsv", old = dir + "books.old";
++  if (Storage.exists(list.c_str())) {
++    Storage.remove(old.c_str());
++    Storage.rename(list.c_str(), old.c_str());
++  }
++  // A cut-off or wrong answer never replaces a longer list.
++  if (!Storage.rename(part.c_str(), list.c_str()) || !kmaps::loadBuildings(host, after) ||
++      after.size() < before.size()) {
++    Storage.remove(list.c_str());
++    if (Storage.exists(old.c_str())) Storage.rename(old.c_str(), list.c_str());
++    return;
++  }
++  int fetched = 0;
++  for (auto it = after.rbegin(); it != after.rend() && fetched < 2; ++it) {  // the newest first
++    const std::string path = dir + it->file;
++    if (Storage.exists(path.c_str())) continue;
++    ++fetched;
++    if (HttpDownloader::downloadToFile(std::string(SOURCE) + "books/" + it->file, part) != HttpDownloader::OK) break;
++    uint32_t got = 0;
++    {
++      HalFile f;
++      if (Storage.openFileForRead("MAPS", part, f)) got = f.size();
++    }
++    if (got != it->size || !Storage.rename(part.c_str(), path.c_str())) break;
++  }
++  Storage.remove(part.c_str());
++  char b[24];
++  const int n = snprintf(b, sizeof(b), "%lld", static_cast<long long>(trustedtime::trustedNow()));
++  host.write(CHECKED_FILE, b, n);
++}
++}  // namespace dailybooks
+diff --git a/src/activities/maps/MapsActivity.h b/src/activities/maps/MapsActivity.h
+new file mode 100644
+index 0000000..fa95b3d
+--- /dev/null
++++ b/src/activities/maps/MapsActivity.h
+@@ -0,0 +1,38 @@
++#pragma once
++// The Topo50 maps and the Building a Day map, on the Home screen. KMaps.cpp holds the screens themselves.
++#include <memory>
++
++#include "KMaps.h"
++#include "activities/Activity.h"
++
++class MapsActivity final : public Activity {
++ public:
++  explicit MapsActivity(GfxRenderer& renderer, MappedInputManager& mappedInput, kmaps::Mode mode);
++  ~MapsActivity() override;
++  void onEnter() override;
++  void onExit() override;
++  void prepareForSleep() override;
++  void loop() override;
++  void render(RenderLock&&) override;
++  // True when the reader went to sleep with a map open; clears the note.
++  static bool takeResume(kmaps::Mode& mode);
++
++ private:
++  void save();
++  void show();
++
++  const kmaps::Mode mode;
++  std::unique_ptr<kmaps::Host> host;
++  std::unique_ptr<kmaps::App> app;
++  kmaps::Buf<uint8_t> planes;
++  kmaps::Canvas canvas;
++  bool ready = false;
++  int updates = 0;
++};
++
++namespace dailybooks {
++// Building a Day, on the way into sleep. due(): it is time to look for a new building (at most every six hours).
++bool due();
++// Fetches the list and up to two missing books. Wi-Fi must be connected.
++void sync();
++}  // namespace dailybooks
+diff --git a/src/components/CoverGridHomeUi.cpp b/src/components/CoverGridHomeUi.cpp
+index 5cec8fb..a1ef233 100644
+--- a/src/components/CoverGridHomeUi.cpp
++++ b/src/components/CoverGridHomeUi.cpp
+@@ -14,6 +14,7 @@
+ #include "icons/book.h"
+ #include "icons/folder.h"
+ #include "icons/library.h"
++#include "icons/maps.h"
+ #include "icons/settings2.h"
+ #include "icons/transfer.h"
+ #include "util/BookProgress.h"
+@@ -288,10 +289,11 @@ void CoverGridHomeUi::drawGrid(UiScreen& screen) {
+ }
+ 
+ void CoverGridHomeUi::drawTabs(UiScreen& screen, fui::Rect rect) {
+-  static constexpr const uint8_t* ICONS[] = {FolderIcon, LibraryIcon, BlocksIcon, TransferIcon, Settings2Icon};
++  static constexpr const uint8_t* ICONS[] = {MapsIcon,   BuildingsIcon, FolderIcon,   LibraryIcon,
++                                             BlocksIcon, TransferIcon,  Settings2Icon};
+   int count = 0;
+-  for (int i = 0; i < 5; ++i) {
+-    if (i == 2 && slotTab == SlotTab::NONE) continue;
++  for (int i = 0; i < 7; ++i) {
++    if (i == 4 && slotTab == SlotTab::NONE) continue;
+     auto& tab = tabItems[count];
+     tab.value = books->size() + count;
+     tab.selected = selected == tab.value;
+@@ -308,8 +310,8 @@ void CoverGridHomeUi::drawTabs(UiScreen& screen, fui::Rect rect) {
+   tabs.iconPainter = [](fui::DrawTarget&, fui::Rect iconRect, const fui::TabItem& tab, uint8_t, void* user) {
+     const auto& self = *static_cast<CoverGridHomeUi*>(user);
+     const int index = tab.value - static_cast<int>(self.books->size());
+-    const int icon = self.slotTab == SlotTab::NONE && index >= 2 ? index + 1 : index;
+-    const uint8_t* bitmap = icon == 2 && self.slotTab == SlotTab::OPDS ? BookIcon : ICONS[icon];
++    const int icon = self.slotTab == SlotTab::NONE && index >= 4 ? index + 1 : index;
++    const uint8_t* bitmap = icon == 4 && self.slotTab == SlotTab::OPDS ? BookIcon : ICONS[icon];
+     self.renderer.drawIcon(bitmap, iconRect.x, iconRect.y, iconRect.width);
+     return true;
+   };
+diff --git a/src/components/CoverGridHomeUi.h b/src/components/CoverGridHomeUi.h
+index 3b75233..2f03b59 100644
+--- a/src/components/CoverGridHomeUi.h
++++ b/src/components/CoverGridHomeUi.h
+@@ -63,5 +63,5 @@ class CoverGridHomeUi final : public UiAppHost {
+   freeink::ui::CoverGridProps grid;
+   freeink::ui::Rect gridBounds{};
+   freeink::ui::TabBarProps tabs;
+-  std::array<freeink::ui::TabItem, 5> tabItems;
++  std::array<freeink::ui::TabItem, 7> tabItems;
+ };
+diff --git a/src/components/icons/maps.h b/src/components/icons/maps.h
+new file mode 100644
+index 0000000..16e5724
+--- /dev/null
++++ b/src/components/icons/maps.h
+@@ -0,0 +1,26 @@
++#pragma once
++#include <cstdint>
++
++// size: 32x32
++static const uint8_t MapsIcon[] = {
++    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xF0, 0x00, 0x00, 0x7F,
++    0xF0, 0x00, 0x00, 0x7F, 0xF1, 0xFF, 0xFE, 0x3F, 0xF9, 0xFF, 0xFF, 0x3F, 0xF8, 0xFF, 0xFF, 0x1F,
++    0xF8, 0xFF, 0xFF, 0x1F, 0xFC, 0xFF, 0xFF, 0x9F, 0xFC, 0x7F, 0xFF, 0x8F, 0xFE, 0x00, 0x00, 0x0F,
++    0xFE, 0x00, 0x00, 0x0F, 0xFC, 0x7F, 0xFF, 0x8F, 0xFC, 0xFF, 0xFF, 0x9F, 0xF8, 0xFF, 0xFF, 0x1F,
++    0xF8, 0xFF, 0xFF, 0x1F, 0xF9, 0xFF, 0xFF, 0x3F, 0xF1, 0xFF, 0xFE, 0x3F, 0xF0, 0x00, 0x00, 0x7F,
++    0xF0, 0x00, 0x00, 0x7F, 0xF1, 0xFF, 0xFE, 0x3F, 0xF9, 0xFF, 0xFF, 0x3F, 0xF8, 0xFF, 0xFF, 0x1F,
++    0xF8, 0xFF, 0xFF, 0x1F, 0xFC, 0xFF, 0xFF, 0x9F, 0xFC, 0x7F, 0xFF, 0x8F, 0xFE, 0x00, 0x00, 0x0F,
++    0xFE, 0x00, 0x00, 0x0F, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
++};
++
++// size: 32x32
++static const uint8_t BuildingsIcon[] = {
++    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xE7, 0xFF, 0xFF, 0xFF, 0xE7,
++    0xFF, 0xFF, 0xFF, 0xE7, 0xFF, 0xFC, 0x00, 0x07, 0xFF, 0xFC, 0x00, 0x07, 0xFF, 0xFC, 0xFF, 0xE7,
++    0xFF, 0xFC, 0xFF, 0xE7, 0xFF, 0xFC, 0xE7, 0xE7, 0xFF, 0xFC, 0xE7, 0xE7, 0xFF, 0xFC, 0xFF, 0xE7,
++    0xFF, 0xFC, 0xFF, 0xE7, 0xFF, 0x00, 0x00, 0x07, 0xFF, 0x00, 0x00, 0x07, 0xFF, 0x3F, 0xFF, 0xE7,
++    0xF3, 0x3F, 0xFF, 0xE7, 0xF3, 0x39, 0xCF, 0xE7, 0xF3, 0x39, 0xCF, 0xE7, 0xF0, 0x39, 0xCE, 0x07,
++    0xF0, 0x39, 0xCE, 0x07, 0xF3, 0x39, 0xCF, 0xE7, 0xF3, 0x39, 0xCF, 0xE7, 0xF3, 0x3F, 0xFF, 0xE7,
++    0xFF, 0x3F, 0xFF, 0xE7, 0xFF, 0x00, 0x00, 0x07, 0xFF, 0x00, 0x00, 0x07, 0xFF, 0xFF, 0xFF, 0xE7,
++    0xFF, 0xFF, 0xFF, 0xE7, 0xFF, 0xFF, 0xFF, 0xE7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
++};
+diff --git a/src/components/themes/BaseTheme.cpp b/src/components/themes/BaseTheme.cpp
+index 8715ccd..8c96bc2 100644
+--- a/src/components/themes/BaseTheme.cpp
++++ b/src/components/themes/BaseTheme.cpp
+@@ -780,18 +780,21 @@ int BaseTheme::getMenuRowHeight(const GfxRenderer&) const { return UITheme::getI
+ void BaseTheme::drawButtonMenu(GfxRenderer& renderer, Rect rect, int buttonCount, int selectedIndex,
+                                const std::function<std::string(int index)>& buttonLabel,
+                                const std::function<UIIcon(int index)>& rowIcon) const {
++  const int step = std::min(BaseMetrics::values.menuRowHeight + BaseMetrics::values.menuSpacing,
++                            std::max(30, (rect.height - BaseMetrics::values.verticalSpacing) / std::max(1, buttonCount)));
++  const int rowHeight = step - (step > 46 ? BaseMetrics::values.menuSpacing : 5);
+   for (int i = 0; i < buttonCount; ++i) {
+     const int tileY = BaseMetrics::values.verticalSpacing + rect.y +
+-                      static_cast<int>(i) * (BaseMetrics::values.menuRowHeight + BaseMetrics::values.menuSpacing);
++                      i * step;
+ 
+     const bool selected = selectedIndex == i;
+ 
+     if (selected) {
+       renderer.fillRect(rect.x + BaseMetrics::values.contentSidePadding, tileY,
+-                        rect.width - BaseMetrics::values.contentSidePadding * 2, BaseMetrics::values.menuRowHeight);
++                        rect.width - BaseMetrics::values.contentSidePadding * 2, rowHeight);
+     } else {
+       renderer.drawRect(rect.x + BaseMetrics::values.contentSidePadding, tileY,
+-                        rect.width - BaseMetrics::values.contentSidePadding * 2, BaseMetrics::values.menuRowHeight);
++                        rect.width - BaseMetrics::values.contentSidePadding * 2, rowHeight);
+     }
+ 
+     std::string labelStr = buttonLabel(i);
+@@ -800,7 +803,7 @@ void BaseTheme::drawButtonMenu(GfxRenderer& renderer, Rect rect, int buttonCount
+     const int textX = rect.x + (rect.width - textWidth) / 2;
+     const int lineHeight = renderer.getLineHeight(UI_10_FONT_ID);
+     const int textY =
+-        tileY + (BaseMetrics::values.menuRowHeight - lineHeight) / 2;  // vertically centered assuming y is top of text
++        tileY + (rowHeight - lineHeight) / 2;  // vertically centered assuming y is top of text
+     // Invert text when the tile is selected, to contrast with the filled background
+     renderer.drawText(UI_10_FONT_ID, textX, textY, label, selectedIndex != i);
+   }
+diff --git a/src/components/themes/BaseTheme.h b/src/components/themes/BaseTheme.h
+index 2445c2e..b5933b7 100644
+--- a/src/components/themes/BaseTheme.h
++++ b/src/components/themes/BaseTheme.h
+@@ -133,6 +133,8 @@ struct ThemeMetrics {
+ 
+ enum UIIcon {
+   None = 0,
++  Maps,
++  Buildings,
+   Folder,
+   Text,
+   Image,
+diff --git a/src/components/themes/lyra/LyraTheme.cpp b/src/components/themes/lyra/LyraTheme.cpp
+index df3e093..c9caeb1 100644
+--- a/src/components/themes/lyra/LyraTheme.cpp
++++ b/src/components/themes/lyra/LyraTheme.cpp
+@@ -21,6 +21,7 @@
+ #include "components/icons/folder.h"
+ #include "components/icons/hotspot.h"
+ #include "components/icons/library.h"
++#include "components/icons/maps.h"
+ #include "components/icons/recent.h"
+ #include "components/icons/settings2.h"
+ #include "components/icons/transfer.h"
+@@ -37,6 +38,10 @@ int coverWidth = 0;
+ 
+ const uint8_t* iconForName(UIIcon icon) {
+   switch (icon) {
++    case UIIcon::Maps:
++      return MapsIcon;
++    case UIIcon::Buildings:
++      return BuildingsIcon;
+     case UIIcon::Folder:
+       return FolderIcon;
+     case UIIcon::Book:
+@@ -329,11 +334,13 @@ void LyraTheme::drawEmptyRecents(const GfxRenderer& renderer, const Rect rect) c
+ void LyraTheme::drawButtonMenu(GfxRenderer& renderer, Rect rect, int buttonCount, int selectedIndex,
+                                const std::function<std::string(int index)>& buttonLabel,
+                                const std::function<UIIcon(int index)>& rowIcon) const {
++  const int step = std::min(LyraMetrics::values.menuRowHeight + LyraMetrics::values.menuSpacing,
++                            std::max(40, rect.height / std::max(1, buttonCount)));
++  const int rowHeight = step - (step > 64 ? LyraMetrics::values.menuSpacing : 4);
+   for (int i = 0; i < buttonCount; ++i) {
+     int tileWidth = rect.width - LyraMetrics::values.contentSidePadding * 2;
+     Rect tileRect = Rect{rect.x + LyraMetrics::values.contentSidePadding,
+-                         rect.y + i * (LyraMetrics::values.menuRowHeight + LyraMetrics::values.menuSpacing), tileWidth,
+-                         LyraMetrics::values.menuRowHeight};
++                         rect.y + i * step, tileWidth, rowHeight};
+ 
+     const bool selected = selectedIndex == i;
+ 
+@@ -345,7 +352,7 @@ void LyraTheme::drawButtonMenu(GfxRenderer& renderer, Rect rect, int buttonCount
+     const char* label = labelStr.c_str();
+     int textX = tileRect.x + 16;
+     const int lineHeight = renderer.getLineHeight(UI_12_FONT_ID);
+-    const int textY = tileRect.y + (LyraMetrics::values.menuRowHeight - lineHeight) / 2;
++    const int textY = tileRect.y + (rowHeight - lineHeight) / 2;
+ 
+     if (rowIcon != nullptr) {
+       UIIcon icon = rowIcon(i);
+diff --git a/src/main.cpp b/src/main.cpp
+index 8ce1210..c83fed4 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -52,6 +52,7 @@
+ #include "RecentBooksStore.h"
+ #include "SdCardFontSystem.h"
+ #include "WifiCredentialStore.h"
++#include "activities/maps/MapsActivity.h"
+ #include "activities/Activity.h"
+ #include "activities/ActivityManager.h"
+ #include "activities/settings/SdFirmwareUpdateActivity.h"
+@@ -629,6 +630,8 @@ void enterDeepSleep(bool fromTimeout = false) {
+   }
+ 
+   syncBookOnSleep(bluetoothStopped);
++  // Building a Day: a new book at most every six hours, fetched behind the sleep screen.
++  if (bluetoothStopped && dailybooks::due() && joinWifiForSleep(false)) dailybooks::sync();
+ 
+   // Tear down WiFi so the modem power domain isn't held alive across deep sleep.
+   // Wake from deep sleep is effectively a chip reset, so no state needs to survive.
+@@ -959,6 +962,8 @@ void setup() {
+     // through to the sleep-wake "resume reader" logic, which fires on stale
+     // openEpubPath + lastSleepFromReader from a prior session.
+     activityManager.goHome();
++  } else if (kmaps::Mode mapMode; MapsActivity::takeResume(mapMode)) {
++    activityManager.goToMaps(mapMode == kmaps::Mode::Buildings);
+   } else if (APP_STATE.openEpubPath.empty() || !APP_STATE.lastSleepFromReader ||
+              (!isSharedBackPower && mappedInputManager.isPressed(MappedInputManager::Button::Back)) ||
+              APP_STATE.readerActivityLoadCount > 0) {

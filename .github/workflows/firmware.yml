@@ -1,0 +1,48 @@
+name: Reader firmware
+on:
+  push:
+    branches: [main]
+    paths: [run/firmware.txt]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: mine }
+      - uses: actions/checkout@v4
+        with: { repository: crosspoint-reader/crosspoint-reader, ref: "2.1.0", submodules: recursive, path: cp }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: astral-sh/setup-uv@v7
+        with: { enable-cache: false }
+      - name: Add the maps
+        run: cd cp && git apply --index ../mine/firmware/maps.patch && git diff --cached --stat
+      - uses: actions/cache@v4
+        with: { path: ~/.platformio, key: "pio-${{ hashFiles('cp/platformio.ini') }}" }
+      - name: Install PlatformIO
+        run: |
+          uv pip install --system -U https://github.com/pioarduino/platformio-core/archive/refs/tags/v6.1.19.zip
+          uv pip install --system -U "littlefs-python>=0.16.0" "fatfs-ng>=0.1.14" "pyyaml>=6.0.2" \
+            "rich-click>=1.8.6" "zopfli>=0.2.2" "intelhex>=2.3.0" "rich>=14.0.0" "urllib3<2" \
+            "cryptography>=45.0.3" "certifi>=2025.8.3" "ecdsa>=0.19.1" "bitstring>=4.3.1" \
+            "reedsolo>=1.5.3,<1.8" "esp-idf-size>=2.0.0" "esp-coredump>=1.14.0"
+      - name: Build
+        working-directory: cp
+        run: |
+          set -o pipefail
+          pio pkg install -e x4c-gh_release > /tmp/pkg.log 2>&1 || (tail -40 /tmp/pkg.log; exit 1)
+          uv pip install --python ~/.platformio/penv/bin/python "pioarduino==6.1.19" || true
+          pio run -e x4c-gh_release -j4 2>&1 | tee /tmp/build.log | grep -E "error|warning: .*maps|maps/|RAM:|Flash:|SUCCESS|FAILED|\*\*\*" || true
+          test -f .pio/build/x4c-gh_release/firmware.bin || (grep -n -B2 -A12 "error" /tmp/build.log | head -120; tail -30 /tmp/build.log; exit 1)
+          ls -l .pio/build/x4c-gh_release/*.bin
+      - name: Publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        working-directory: mine
+        run: |
+          cp ../cp/.pio/build/x4c-gh_release/firmware.bin crosspoint-2.1.0-maps-x4c.bin
+          sha256sum crosspoint-2.1.0-maps-x4c.bin
+          gh release view firmware >/dev/null 2>&1 || gh release create firmware --title "CrossPoint 2.1.0 with maps (X4 Classic)" --notes "CrossPoint 2.1.0 for the Xteink X4 Classic, with Topo50 maps and a Building a Day map on the Home screen. The changes are in firmware/maps.patch. CrossPoint is MIT licensed; see its repository." --prerelease
+          gh release upload firmware crosspoint-2.1.0-maps-x4c.bin --clobber
