@@ -1,0 +1,30 @@
+name: Check LINZ
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [run/check.txt]
+permissions:
+  contents: write
+concurrency: check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask LINZ
+        env:
+          LINZ_KEY: ${{ secrets.LINZ_KEY }}
+        run: python3 check.py
+      - name: Save the report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp report.md /tmp/report.md
+          git checkout --orphan report
+          git rm -rfq --cached .
+          cp /tmp/report.md report.md
+          git add -f report.md
+          git commit -qm "LINZ check report"
+          git push -f origin report

@@ -1,0 +1,6 @@
+report.md
+*.tif
+*.zip
+*.xtc
+*.xtch
+__pycache__/
