@@ -44,7 +44,8 @@ def call(method, url, body=None):
     except ValueError:
         data = None
     if r.status in (401, 403):
-        say("Refused:", method, url[len(API):], "| the key needs:", r.headers.get("Accepted-OAuth-Scopes"))
+        say("Refused:", method, url[len(API):], "| the key needs:", r.headers.get("Accepted-OAuth-Scopes"),
+            "| it has:", r.headers.get("OAuth-Scopes"))
     return r.status, data, r.headers
 
 
@@ -92,7 +93,7 @@ def main():
     say("Layer:", st, (d or {}).get("title"), "| kind:", (d or {}).get("kind"))
     if st != 200:
         say("Reply:", json.dumps(d)[:400])
-        return
+    d = d or {}
     kind = d.get("kind") or "raster"
     say("Layer data:", json.dumps({k: v for k, v in (d.get("data") or {}).items() if k != "fields"})[:1500])
 
