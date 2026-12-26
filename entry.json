@@ -1,0 +1,143 @@
+{
+ "day": 40,
+ "slug": "narkomfin",
+ "name": "Narkomfin Building",
+ "architects": "Moisei Ginzburg",
+ "year": "1930",
+ "place": "Moscow",
+ "term": "Skip-stop access",
+ "facts": [
+  [
+   "Where",
+   "Novinsky Boulevard, Moscow"
+  ],
+  [
+   "Architects",
+   "Moisei Ginzburg and Ignaty Milinis"
+  ],
+  [
+   "Engineer",
+   "Sergei Prokhorov"
+  ],
+  [
+   "Built",
+   "1928 to 1930 (some sources say 1932)"
+  ],
+  [
+   "Movement",
+   "Constructivism"
+  ]
+ ],
+ "oneline": "a block of flats designed to coax people into sharing their lives, without forcing them.",
+ "cover": "corner.jpg",
+ "lead": {
+  "img": "corner.jpg",
+  "cap": "The evening side. The tall windows belong to living rooms, and each band of glass tells you something about the rooms behind it."
+ },
+ "chapters": [
+  {
+   "title": "The problem",
+   "blocks": [
+    "In the 1920s Moscow was desperately overcrowded. Families were packed into old apartments, often one household to a room, sharing a single kitchen with strangers. New housing was urgent, and money and materials were short.",
+    "There was also a political question. Should the new state build ordinary family flats, or something that would change how people lived? Some architects wanted full communes, with private life cut down to a bed and a shelf.",
+    "Moisei Ginzburg took a middle path. He led a state team studying how to make small homes efficient, and it worked out a set of standard flat types, measured almost like machine parts. Then he found a client willing to test them: Nikolai Milyutin, the Commissar of Finance, who needed housing for his staff. The name <b>Narkomfin</b> is simply short for People’s Commissariat of Finance.",
+    "Ginzburg called the result a building of the <b>transitional type</b>. You had your own front door and your own bathroom. But cooking, laundry, childcare and exercise were meant to happen together, next door."
+   ]
+  },
+  {
+   "title": "The big moves",
+   "blocks": [
+    {
+     "img": "long.jpg",
+     "cap": "The morning side, where the corridors and bedrooms are. Thin, even bands of window run the length of the slab."
+    },
+    "Stand back and it’s a simple shape: a white slab about 85 m long and 17 m high, set in a park. Look closer and there are four ideas at work.",
+    "<b>1. It’s lifted off the ground.</b> The slab stands on <b>pilotis</b>, slim columns that leave the ground open so the park runs underneath. They’re painted dark, so the white block above seems to float.",
+    "<b>2. The frame does the work.</b> Concrete columns and floors carry the load, so the outside wall holds up nothing but itself. That’s what allows windows to run in long, unbroken strips.",
+    "<b>3. The two sides are different.</b> Bedrooms and corridors face east for the morning sun. Living rooms face west for the evening. You can read this from outside: low, even strips on one side, tall glazing on the other. (Widget pictures 1 and 2.)",
+    "<b>4. Shared life gets its own building.</b> A separate glazed block was planned for shared cooking, dining, childcare and exercise, joined to the flats by an enclosed bridge. You could walk to dinner without a coat. (Widget picture 5.)"
+   ]
+  },
+  {
+   "title": "The clever section",
+   "blocks": [
+    "This is the part worth remembering, and the one to read beside the plans. Most apartment blocks stack identical floors with a corridor on every one. That wastes space, and most flats only get windows on one side.",
+    "Ginzburg noticed that not every room needs the same height. A living room feels better tall. A bedroom or bathroom is fine low. So he made the living rooms about 3.6 m high and the bedrooms and bathrooms about 2.3 m, then fitted them together like a puzzle.",
+    "Picture slicing through the upper part of the slab. On one side, <b>three low floors</b>. On the other, <b>two tall ones</b>. They add up to roughly the same height, so they lock together.",
+    "The middle low floor is the corridor. You open your front door from it and take a short stair, either up or down. If you go up, you reach a tall living room, with a low bedroom sitting above the corridor. Your neighbour goes down to the mirror image of the same flat.",
+    {
+     "img": "fplan.png",
+     "cap": "The small flats. Left: the flat above. Middle: the corridor floor, with the front doors and stairs. Right: the flat below. A is the living room, B the sleeping area, C a small kitchen niche. From the 1930 Stroikom design."
+    },
+    "One corridor therefore serves the flats above and below it, and the living areas run right through the building, with air and light from both sides. Across the whole slab, two corridors do the job of five.",
+    "These small flats were the <b>F-type</b>, about 36 square metres each, and there were 32 of them. Below sat eight larger <b>K-type</b> family flats of about 90 square metres, each on two levels with a double-height living room. (Widget pictures 7 and 8 are the plans of both types, and 9 is the site plan.)"
+   ]
+  },
+  {
+   "title": "Walking in",
+   "blocks": [
+    {
+     "img": "corridor.jpg",
+     "cap": "The corridor before restoration: round columns, a full run of windows, and a line of front doors."
+    },
+    "The corridor isn’t a leftover space. It’s wide, it has daylight along its whole length, and the columns stand free of the wall, so you can see how the building is held up. The idea was that you’d stop and talk here. It’s closer to a street than a hallway. (Widget picture 3.)",
+    "Colour mattered too. Hinnerk Scheper, who taught at the Bauhaus, developed the colour scheme with his student Erich Borchert. Ginzburg was interested in how colour changes the feel of a small room, rather than in colour as decoration.",
+    "On the roof were a garden and a penthouse. It’s said to have been planned for shared use, but Milyutin, the client, ended up living there himself. (Widget picture 6, taken in 1973.)"
+   ]
+  },
+  {
+   "title": "What went wrong",
+   "blocks": [
+    "The politics changed almost as soon as it was finished. Under Stalin, experiments in shared living fell from favour, along with the architecture that went with them. The shared dining room barely operated, the communal block ended up as a printing house, and people squeezed kitchens into flats designed without proper ones.",
+    "In the 1930s the open ground floor was filled in with more flats, so the building lost its lightness. (Widget picture 4 shows the front in the 1930s.) Then came the bitterest twist. Ginzburg had shaped his flats partly so they couldn’t be carved up between families. They were divided anyway.",
+    "By the 1990s it was rotting, and it spent years on lists of the world’s most endangered buildings. The rescue finally came from inside the family. Ginzburg’s grandson, the architect <b>Alexei Ginzburg</b>, led a restoration between 2017 and 2020. He removed most of the additions, reopened the ground floor and restored details such as the sliding windows and radiators. People live there again."
+   ]
+  },
+  {
+   "title": "What it changed",
+   "blocks": [
+    "Le Corbusier studied the building in Moscow. Two decades later his <b>Unité d’Habitation</b> in Marseille used a close cousin of the idea: flats on two levels, wrapped around an internal street that appears only on some floors.",
+    "From there it spread. Denys Lasdun used a similar three-to-two section for luxury flats in London, a long way from its socialist beginnings. Habitat 67, which is already in your atlas, is often named as a relative too.",
+    "<b>The lesson that lasts:</b> work in section, not only in plan. A clever section can give small homes height, light and air that a floor plan alone never will.",
+    "<b>The caution:</b> a building can invite people to share, but it can’t make them. The shared spaces depended on someone running them, and when that stopped, so did the idea."
+   ]
+  }
+ ],
+ "words": [
+  [
+   "Skip-stop access",
+   "Corridors on only some floors, with flats climbing or dropping from their front doors. It saves space and lets flats reach both sides of the building."
+  ],
+  [
+   "Pilotis",
+   "Columns that lift a building and leave the ground open beneath it."
+  ],
+  [
+   "Social condenser",
+   "The Constructivist idea that a building could bring people together and change how they live."
+  ]
+ ],
+ "think": "Would this section work for small flats in Melbourne today? What would get in the way: stairs inside a small flat, access for people who can’t climb them, or the cost?",
+ "credits": [
+  "Photos, via Wikimedia Commons: long side by Retired electrician (CC0); corner by Svetlov Artem (CC0); corridor by G.oorthuys (CC BY-SA 4.0). Cropped and converted to greyscale.",
+  "Facts checked against narkomfin.ru, mos.ru, archi.ru and Wikipedia. Sources disagree on the completion date and some room heights.",
+  "Plan: Stroikom, 1930, scan from thecharnelhouse.org."
+ ],
+ "views": {
+  "plans": "https://archeyes.com/the-narkomfin-building-by-moisei-ginzburg-and-ignaty-milinis/",
+  "photos": [
+   [
+    "30/Moscow,_Narkomfin_building_in_May_2021_03.jpg",
+    "The morning side: corridors and bedrooms, raised on pilotis"
+   ],
+   [
+    "e1/Narkomfin_building_2020-07.jpg",
+    "The evening side: tall windows light the living rooms"
+   ],
+   [
+    "b7/Inside_the_Narkomfin_building_designed_by_Moisei_Ginzburg_in_1928.jpg",
+    "A corridor, wide and daylit like an indoor street"
+   ]
+  ]
+ }
+}

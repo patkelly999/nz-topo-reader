@@ -1,0 +1,25 @@
+[
+ {
+  "id": "narkomfin",
+  "day": 40,
+  "name": "Narkomfin Building",
+  "architects": "Moisei Ginzburg",
+  "year": "1930",
+  "place": "Moscow",
+  "plans": "https://archeyes.com/the-narkomfin-building-by-moisei-ginzburg-and-ignaty-milinis/",
+  "photos": [
+   [
+    "30/Moscow,_Narkomfin_building_in_May_2021_03.jpg",
+    "The morning side: corridors and bedrooms, raised on pilotis"
+   ],
+   [
+    "e1/Narkomfin_building_2020-07.jpg",
+    "The evening side: tall windows light the living rooms"
+   ],
+   [
+    "b7/Inside_the_Narkomfin_building_designed_by_Moisei_Ginzburg_in_1928.jpg",
+    "A corridor, wide and daylit like an indoor street"
+   ]
+  ]
+ }
+]
