@@ -4,7 +4,10 @@ from PIL import Image,ImageDraw,ImageFont
 Image.MAX_IMAGE_PIXELS=None
 src,out,title=sys.argv[1:4]
 im=Image.open(src);px=im.tag_v2[33550][0];tp=im.tag_v2[33922];E0,N0=tp[3],tp[4]
-a=np.array(im.convert('RGB'));H,W=a.shape[:2]
+a=np.array(im.convert('RGB'))
+fw,fh=int(24000/px+.5),int(36000/px+.5)   # pad a short sheet, so that its scale stays right
+a=np.pad(a[:fh+2],((0,max(0,fh-a.shape[0])),(0,max(0,fw-a.shape[1])),(0,0)),constant_values=255)
+H,W=a.shape[:2]
 R,G,B=[a[...,i].astype(np.int16) for i in range(3)]
 mx=a.max(2);mn=a.min(2)
 u=lambda m:m.astype(np.uint8)*255
@@ -66,7 +69,6 @@ else:                                     # bw: pure black and white
     v[(cb>128)&dots]=3;v[(cw>128)&(yy%4==0)]=3;v[edge]=3
     v[(cl_>115)&((xx+yy)%2==0)]=3;v[(cg>90)&((xx+yy)%4==0)]=3;v[cc>110]=3
     v[cr>120]=0;v[cs>85]=3;v[ch_>120]=3;v[ck>105]=3
-np.save('/tmp/v.npy',v)
 F=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
 def tag(p,t,s=17):
     i=Image.new('L',(480,800),0);d=ImageDraw.Draw(i);w=d.textlength(t,font=F(s))

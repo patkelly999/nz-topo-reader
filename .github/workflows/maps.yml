@@ -1,0 +1,78 @@
+name: Make maps
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [run/maps.json]
+permissions:
+  contents: write
+concurrency: maps
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      export: ${{ steps.x.outputs.export }}
+      shards: ${{ steps.x.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        env:
+          LINZ_KEY: ${{ secrets.LINZ_API_KEY }}
+        run: python3 maps.py export
+      - uses: actions/upload-artifact@v4
+        with: {name: sheets, path: sheets.md, retention-days: 7}
+  convert:
+    needs: export
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: ${{ fromJSON(needs.export.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q fonts-dejavu-core && pip install -q --break-system-packages numpy pillow opencv-python-headless
+      - env:
+          LINZ_KEY: ${{ secrets.LINZ_API_KEY }}
+          EXPORT: ${{ needs.export.outputs.export }}
+        run: python3 maps.py convert ${{ matrix.shard }} ${{ strategy.job-total }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "maps-${{ matrix.shard }}", path: out, retention-days: 7, if-no-files-found: warn}
+      - uses: actions/upload-artifact@v4
+        with: {name: "info-${{ matrix.shard }}", path: info, retention-days: 7}
+  finish:
+    needs: [export, convert]
+    if: ${{ !cancelled() && needs.export.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "info-*", path: info, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: sheets, path: info}
+      - id: mode
+        run: echo "all=$(python3 -c "import json;print(json.load(open('run/maps.json'))['sheets']=='all')")" >> "$GITHUB_OUTPUT"
+      - if: steps.mode.outputs.all == 'True'
+        uses: actions/download-artifact@v4
+        with: {pattern: "maps-*", path: out, merge-multiple: true}
+      - if: steps.mode.outputs.all == 'True'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 maps.py pack
+          gh release view topo50 >/dev/null 2>&1 || gh release create topo50 --title "Topo50 for Xteink X4" --notes "All Topo50 sheets as page images. Sourced from the LINZ Data Service, CC BY 4.0, modified. Not for navigation."
+          gh release upload topo50 zips/*.zip --clobber
+      - name: Save the report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv info /tmp/info
+          git checkout --orphan maps-report
+          git rm -rfq --cached .
+          mkdir -p r && cp /tmp/info/* r/
+          git add -f r
+          git commit -qm "Map report"
+          git push -f origin maps-report
