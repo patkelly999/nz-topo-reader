@@ -4,6 +4,8 @@ from PIL import Image,ImageDraw,ImageFont
 Image.MAX_IMAGE_PIXELS=None
 src,out,title=sys.argv[1:4]
 im=Image.open(src);px=im.tag_v2[33550][0];tp=im.tag_v2[33922];E0,N0=tp[3],tp[4]
+if im.mode=='RGBA':                       # outside the map is transparent: make it white
+    w=Image.new('RGB',im.size,'white');w.paste(im,mask=im.getchannel('A'));im=w
 a=np.array(im.convert('RGB'))
 fw,fh=int(24000/px+.5),int(36000/px+.5)   # pad a short sheet, so that its scale stays right
 a=np.pad(a[:fh+2],((0,max(0,fh-a.shape[0])),(0,max(0,fw-a.shape[1])),(0,0)),constant_values=255)

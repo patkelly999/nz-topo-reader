@@ -82,7 +82,7 @@ def convert(shard, shards):
             if r.returncode:
                 raise RuntimeError(r.stderr[-400:])
             info["bytes"] = os.path.getsize(out)
-            if WANT != "all":
+            if WANT != "all" or not info.get("on_grid") or os.path.basename(s[k]) != f"{k}.tif":
                 preview(out, f"info/{k}.png")
         except Exception as e:
             failed += 1
