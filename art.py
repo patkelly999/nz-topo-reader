@@ -1,5 +1,5 @@
 """Fetch contours, water and rivers around a few places, for sleep screens. run/art.json: {name: [lat, lon, half width m, half height m]}"""
-import gzip, json, math, os, urllib.error, urllib.parse, urllib.request
+import gzip, json, math, os, re, urllib.error, urllib.parse, urllib.request
 from linz import HOST, KEY
 
 LAYERS = {"contour": 50768, "coast": 50258, "lake": 50293, "river": 50327, "riverpoly": 50328, "ice": 50287}
@@ -15,21 +15,31 @@ def nztm(lat, lon):
     return x, y
 
 
+def fetch(q):
+    try:
+        with urllib.request.urlopen(f"{HOST}/services;key={KEY}/wfs?" + urllib.parse.urlencode(q), timeout=280) as r:
+            return json.load(r).get("features") or []
+    except urllib.error.HTTPError as e:
+        t = re.sub(r"<[^>]*>|\s+", " ", e.read()[:3000].decode(errors="replace")).replace(KEY, "[key]")
+        print("  HTTP", e.code, q["typeNames"], re.sub(" +", " ", t)[:300], flush=True)
+    except Exception as e:
+        print("  ", q["typeNames"], type(e).__name__, flush=True)
+    return None
+
+
+MODE = []
+
+
 def get(layer, box):
-    q = dict(service="WFS", version="2.0.0", request="GetFeature", typeNames=f"layer-{layer}", outputFormat="json", srsName="EPSG:2193",
-             cql_filter="bbox(shape,%f,%f,%f,%f)" % (box[1], box[0], box[3], box[2]))
-    for flip in (0, 1):
-        if flip:
-            q["cql_filter"] = "bbox(shape,%f,%f,%f,%f)" % box
-        try:
-            with urllib.request.urlopen(f"{HOST}/services;key={KEY}/wfs?" + urllib.parse.urlencode(q), timeout=280) as r:
-                d = json.load(r)
-        except urllib.error.HTTPError as e:
-            print("  layer", layer, "HTTP", e.code, e.read()[:200].decode(errors="replace").replace(KEY, "[key]")); continue
-        except Exception as e:
-            print("  layer", layer, type(e).__name__); continue
-        if d.get("features"):
-            return d["features"]
+    x0, y0, x1, y1 = map(round, box)
+    ways = [{"bbox": f"{x0},{y0},{x1},{y1},EPSG:2193"}, {"bbox": f"{y0},{x0},{y1},{x1},EPSG:2193"},
+            {"bbox": f"{y0},{x0},{y1},{x1},urn:ogc:def:crs:EPSG::2193"}, {"cql_filter": f"bbox(GEOMETRY,{y0},{x0},{y1},{x1})"}]
+    for w in MODE or range(len(ways)):
+        f = fetch(dict(service="WFS", version="2.0.0", request="GetFeature", typeNames=f"layer-{layer}", outputFormat="json", srsName="EPSG:2193", **ways[w]))
+        if f:
+            if not MODE:
+                MODE.append(w); print("  way", w, "properties", list(f[0]["properties"]), str(f[0]["geometry"])[:120])
+            return f
     return []
 
 
