@@ -1,0 +1,19 @@
+name: Past buildings
+on:
+  push:
+    branches: [building]
+    paths: [run-backfill.txt]
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y fonts-dejavu-extra fonts-dejavu-core >/dev/null; pip install -q pillow
+      - run: python3 backfill.py
+      - run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git rm -q --cached run-backfill.txt || true
+          rm -f run-backfill.txt
+          git add -A; git commit -qm "Books for the earlier buildings"; git pull -q --rebase; git push -q

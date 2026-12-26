@@ -16,8 +16,9 @@ entry.json:
 import html, json, re, sys, zipfile, xml.dom.minidom as dom
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
-OUT, VIEWS = Path('building-a-day.epub'), Path('views.json')
-E = json.loads(Path('entry.json').read_text())
+OLD = len(sys.argv) > 1          # python3 build.py some-entry.json: only the kept copy, today's book stays as it is
+E = json.loads(Path(sys.argv[1] if OLD else 'entry.json').read_text())
+OUT, VIEWS = Path('/tmp/old.epub' if OLD else 'building-a-day.epub'), Path('views.json')
 if not all(isinstance(E.get(k), (int, float)) for k in ('lat', 'lng')): sys.exit('STOP: entry.json needs lat and lng (numbers, 4 decimals), the position of the building itself')
 def font(size, k=''):
     for f in (f'/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed{k}.ttf', f'/usr/share/fonts/truetype/dejavu/DejaVuSerif{k}.ttf', f'/usr/share/fonts/truetype/liberation/LiberationSerif-{ {"": "Regular", "-Bold": "Bold", "-Italic": "Italic"}[k]}.ttf'):
@@ -58,9 +59,9 @@ def para(t):
     return '<p>' + re.sub(r'&lt;(/?(?:b|i))&gt;', r'<\1>', t) + '</p>'
 esc = lambda t: html.escape(t, quote=False)
 def body(bs): return ''.join(para(b) if isinstance(b, str) else fig(b) for b in bs)
-pages = [(E['name'], f"<h1>{esc(E['name'])}</h1><p class=\"m\">" + '<br/>'.join(f'<b>{esc(a)}:</b> {esc(b)}' for a, b in E['facts']) + '</p>' + fig(E['lead']) + para('<b>In one line:</b> ' + E['oneline']))]
+pages = [(E['name'], f"<h1>{esc(E['name'])}</h1><p class=\"m\">" + '<br/>'.join(f'<b>{esc(a)}:</b> {esc(b)}' for a, b in E['facts']) + '</p>' + fig(E['lead']) + (para('<b>In one line:</b> ' + E['oneline']) if E.get('oneline') else ''))]
 pages += [(c['title'], f"<h2>{esc(c['title'])}</h2>" + body(c['blocks'])) for c in E['chapters']]
-pages += [('Words to keep', '<h2>Words to keep</h2>' + ''.join(f'<p><b><i>{esc(a)}</i></b><br/>{esc(b)}</p>' for a, b in E['words']) + '<h2>Think about it</h2>' + para(E['think']))]
+pages += [('Words to keep', '<h2>Words to keep</h2>' + ''.join(f'<p><b><i>{esc(a)}</i></b><br/>{esc(b)}</p>' for a, b in E['words']) + ('<h2>Think about it</h2>' + para(E['think']) if E.get('think') else ''))]
 words = len(re.sub(r'<[^>]+>', ' ', ' '.join(b for _, b in pages)).split())
 pages += [('Sources and credits', '<h2>Sources and credits</h2>' + ''.join(f'<p class="c">{esc(l)}</p>' for l in E['credits']))]
 css = 'h1{font-size:1.4em;margin:0 0 .4em 0}h2{font-size:1.15em;margin:.6em 0 .4em 0}p{margin:0 0 .7em 0}.f{text-align:center;margin:0}.c{font-size:.85em}.m{margin-bottom:.6em}'
@@ -88,14 +89,18 @@ for n in z.namelist():
     if n.endswith(('xhtml', 'opf', 'ncx', 'xml')): dom.parseString(z.read(n))
 size = OUT.stat().st_size
 if size > 900_000: sys.exit(f'STOP: {size} bytes is too large for the reader (1 MB at most). Use fewer photos.')
-v = json.loads(VIEWS.read_text()) if VIEWS.exists() else []
-v = [x for x in v if x['id'] != E['slug']]
-v.insert(0, {'id': E['slug'], 'day': E['day'], 'name': E['name'], 'architects': E['architects'], 'year': E['year'], 'place': E['place'], **E['views']})
-VIEWS.write_text(json.dumps(v[:20], ensure_ascii=False, indent=1))
+if not OLD:
+  v = json.loads(VIEWS.read_text()) if VIEWS.exists() else []
+  v = [x for x in v if x['id'] != E['slug']]
+  v.insert(0, {'id': E['slug'], 'day': E['day'], 'name': E['name'], 'architects': E['architects'], 'year': E['year'], 'place': E['place'], **E['views']})
+  VIEWS.write_text(json.dumps(v[:20], ensure_ascii=False, indent=1))
 Path('books').mkdir(exist_ok=True)
 keep = f"{int(E['day']):03d}-{E['slug']}.epub"; (Path('books') / keep).write_bytes(OUT.read_bytes())
 BOOKS = Path('books.json'); k = [x for x in (json.loads(BOOKS.read_text()) if BOOKS.exists() else []) if x['day'] != E['day']]
 k.append({**{f: E[f] for f in ('day', 'slug', 'name', 'architects', 'year', 'place', 'term', 'lat', 'lng')}, 'file': keep, 'size': size})
 BOOKS.write_text(json.dumps(sorted(k, key=lambda x: x['day']), ensure_ascii=False, indent=1))
+# the same list as plain lines, for the reader's map: day, file, size, lat, lng, name, place, year, word
+flat = lambda t: re.sub(r'\s+', ' ', re.sub(r'\s*\([^)]*\)', '', str(t))).strip()
+Path('books.tsv').write_text(''.join('\t'.join(map(str, (x['day'], x['file'], x['size'], x['lat'], x['lng'], flat(x['name']), flat(x['place']), flat(x['year']), flat(x['term'])))) + '\n' for x in sorted(k, key=lambda x: x['day'])))
 print(f"OK: day {E['day']}, {E['name']}: {words} words ({words/220:.1f} min), {len(ims)-1} pictures, {size} bytes")
-if not 1000 <= words <= 1500: print('CHECK: aim for 1,100 to 1,400 words, about 5 to 6 minutes')
+if not OLD and not 1000 <= words <= 1500: print('CHECK: aim for 1,100 to 1,400 words, about 5 to 6 minutes')
