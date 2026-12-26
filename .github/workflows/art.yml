@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q --break-system-packages pillow
+      - run: pip install -q --break-system-packages shapely
       - env:
           LINZ_KEY: ${{ secrets.LINZ_API_KEY }}
         run: python3 art.py

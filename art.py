@@ -1,8 +1,10 @@
 """Fetch contours, water and rivers around a few places, for sleep screens. run/art.json: {name: [lat, lon, half width m, half height m]}"""
 import gzip, json, math, os, re, urllib.error, urllib.parse, urllib.request
+from shapely import clip_by_rect, set_precision
+from shapely.geometry import mapping, shape
 from linz import HOST, KEY
 
-LAYERS = {"contour": 50768, "coast": 50258, "lake": 50293, "river": 50327, "riverpoly": 50328, "ice": 50287}
+LAYERS = {"contour": 50768, "land": 51153, "lake": 50293, "river": 50327, "riverpoly": 50328, "ice": 50287}
 
 
 def nztm(lat, lon):
@@ -50,6 +52,12 @@ if __name__ == "__main__":
         o = {"centre": [x, y]}
         for k, l in LAYERS.items():
             f = get(l, (x - w, y - h, x + w, y + h))
-            o[k] = [{"g": i["geometry"], "e": (i["properties"] or {}).get("elevation")} for i in f]
+            o[k] = []
+            for i in f:
+                g = shape(i["geometry"])
+                g = clip_by_rect(g if g.is_valid else g.buffer(0), x - w, y - h, x + w, y + h)
+                if not g.is_empty:
+                    p = i["properties"] or {}
+                    o[k].append({"g": mapping(set_precision(g, 1)), "e": p.get("elevation"), "n": p.get("name")})
         print(name, round(x), round(y), {k: len(v) for k, v in o.items() if k != "centre"}, flush=True)
         gzip.open(f"art/{name}.json.gz", "wt").write(json.dumps(o))
