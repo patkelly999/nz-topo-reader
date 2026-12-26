@@ -1,10 +1,12 @@
 """maps.py export | convert <shard> <shards> | pack
-run/maps.json: {"sheets": "all"} or {"sheets": ["CF10", "BY20"]}"""
+run/maps.json: {"sheets": "all"} or {"sheets": ["CF10", "BY20"]}. An optional "export" is the
+number of an export already at LINZ, used while LINZ still keeps it."""
 import json, os, re, struct, subprocess, sys, time, zipfile
 from linz import API, KEY, call, open_export
 
 NAME, LAYER = "nz-topo-reader all sheets", 50767
-WANT = json.load(open("run/maps.json"))["sheets"]
+CONF = json.load(open("run/maps.json"))
+WANT = CONF["sheets"]
 ROWS = "AS AT AU AV AW AX AY AZ".split() + [p + c for p in "BC" for c in "ABCDEFGHJKLMNPQRSTUVWXYZ"]
 
 
@@ -21,7 +23,13 @@ def sheets(z):
 
 
 def export():
+    pinned = CONF.get("export")
+    st, d, _ = call("GET", f"{API}/exports/{pinned}/") if pinned else (0, None, None)
+    if st == 200 and d.get("state") in ("processing", "complete"):
+        return wait(pinned)
+    print("Pinned export:", pinned, st, (d or {}).get("state"))
     st, d, _ = call("GET", f"{API}/exports/?page_size=100")
+    print("Exports at LINZ:", st, [(e["id"], e["name"], e["state"]) for e in d] if st == 200 else "")
     mine = [e for e in d if e["name"] == NAME and e["state"] in ("processing", "complete")] if st == 200 else []
     if mine:
         eid = max(e["id"] for e in mine)
@@ -33,6 +41,10 @@ def export():
             sys.exit(f"LINZ refused the export: {st} {json.dumps(d)[:500]}")
         eid = d["id"]
         print("Asked LINZ for the whole country:", eid)
+    wait(eid)
+
+
+def wait(eid):
     last = None
     for _ in range(330):
         st, d, _ = call("GET", f"{API}/exports/{eid}/")
