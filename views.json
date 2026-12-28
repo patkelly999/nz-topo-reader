@@ -1,5 +1,38 @@
 [
  {
+  "id": "palazzetto-dello-sport",
+  "day": 44,
+  "name": "Palazzetto dello Sport",
+  "architects": "Annibale Vitellozzi and Pier Luigi Nervi",
+  "year": "1957",
+  "place": "Rome, Italy",
+  "plans": "https://www.sporteimpianti.it/principale/tsport/rubriche-tsport/tstoria/roma-il-palazzetto-dello-sport-di-pier-luigi-nervi/",
+  "photos": [
+   [
+    "d5/Palazzetto_dello_Sport_di_Pier_Luigi_Nervi_a_Roma_02.jpg",
+    "The whole building: thin shell, rippled edge, 36 props"
+   ],
+   [
+    "18/Wiki-concrete_07-06-2025_10.jpg",
+    "Inside: crossing ribs rise to the central lantern",
+    960
+   ],
+   [
+    "9b/RIBA2843_Tetto_Palazzetto_dello_Sport_(Roma).jpg",
+    "Under construction: steel in the channels between trays",
+    754
+   ],
+   [
+    "52/Palazzetto_dello_Sport_(13180593533).jpg",
+    "Two Y-shaped props meeting the low points of the edge"
+   ],
+   [
+    "ff/Palazzetto_dello_Sport.JPG",
+    "Close up of the ribs and the diamond-shaped trays"
+   ]
+  ]
+ },
+ {
   "id": "narkomfin",
   "day": 40,
   "name": "Narkomfin Building",

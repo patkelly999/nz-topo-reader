@@ -1,145 +1,165 @@
 {
- "day": 40,
- "slug": "narkomfin",
- "name": "Narkomfin Building",
- "architects": "Moisei Ginzburg",
- "year": "1930",
- "place": "Moscow",
- "term": "Skip-stop access",
+ "day": 44,
+ "slug": "palazzetto-dello-sport",
+ "name": "Palazzetto dello Sport",
+ "architects": "Annibale Vitellozzi and Pier Luigi Nervi",
+ "year": "1957",
+ "place": "Rome, Italy",
+ "term": "Ferrocement",
  "facts": [
   [
    "Where",
-   "Novinsky Boulevard, Moscow"
+   "Piazza Apollodoro, Flaminio, Rome"
   ],
   [
-   "Architects",
-   "Moisei Ginzburg and Ignaty Milinis"
+   "Architect",
+   "Annibale Vitellozzi"
   ],
   [
    "Engineer",
-   "Sergei Prokhorov"
+   "Pier Luigi Nervi"
+  ],
+  [
+   "Builder",
+   "Nervi & Bartoli, Nervi’s own firm"
   ],
   [
    "Built",
-   "1928 to 1930 (some sources say 1932)"
+   "July 1956 to September 1957"
   ],
   [
-   "Movement",
-   "Constructivism"
+   "Type",
+   "Indoor sports arena"
   ]
  ],
- "oneline": "a block of flats designed to coax people into sharing their lives, without forcing them.",
- "cover": "corner.jpg",
+ "oneline": "a concrete dome made like a jigsaw, from 1,620 thin pieces cast on the ground and stitched together in the air.",
+ "cover": "cover.jpg",
  "lead": {
-  "img": "corner.jpg",
-  "cap": "The evening side. The tall windows belong to living rooms, and each band of glass tells you something about the rooms behind it."
+  "img": "lead.jpg",
+  "cap": "After the 2023 renovation. Notice three things: a thin white shell, a rippled edge, and a ring of leaning Y-shaped supports."
  },
  "chapters": [
   {
    "title": "The problem",
    "blocks": [
-    "In the 1920s Moscow was desperately overcrowded. Families were packed into old apartments, often one household to a room, sharing a single kitchen with strangers. New housing was urgent, and money and materials were short.",
-    "There was also a political question. Should the new state build ordinary family flats, or something that would change how people lived? Some architects wanted full communes, with private life cut down to a bed and a shelf.",
-    "Moisei Ginzburg took a middle path. He led a state team studying how to make small homes efficient, and it worked out a set of standard flat types, measured almost like machine parts. Then he found a client willing to test them: Nikolai Milyutin, the Commissar of Finance, who needed housing for his staff. The name <b>Narkomfin</b> is simply short for People’s Commissariat of Finance.",
-    "Ginzburg called the result a building of the <b>transitional type</b>. You had your own front door and your own bathroom. But cooking, laundry, childcare and exercise were meant to happen together, next door."
+    "In 1954 the Italian Olympic Committee asked the architect Annibale Vitellozzi for something quite modest. It wanted a prototype: a cheap, medium-sized sports hall that could be repeated in cities across Italy. Only later did it become one of the venues for the 1960 Rome Olympics. The name means “little sports palace”.",
+    "A sports hall sets a simple but hard brief. Several thousand people must see the floor, so there can be no columns in the way. That means a long span. Here it’s about 60 m, wider than an Olympic pool is long.",
+    "Vitellozzi brought in <b>Pier Luigi Nervi</b> for the roof. Nervi was an engineer who also ran a building company, so he thought about shape and construction together. How a thing would be made was part of the design, not a question for later.",
+    "Concrete is a natural material for a dome, but it has a catch. Wet concrete needs a mould, called <b>formwork</b>. For a dome, that traditionally means carpenters building a whole curved timber dome first, then pulling it apart afterwards. In post-war Italy wood was scarce. So the real question was this: how do you pour a dome without building it twice?"
    ]
   },
   {
    "title": "The big moves",
    "blocks": [
-    {
-     "img": "long.jpg",
-     "cap": "The morning side, where the corridors and bedrooms are. Thin, even bands of window run the length of the slab."
-    },
-    "Stand back and it’s a simple shape: a white slab about 85 m long and 17 m high, set in a park. Look closer and there are four ideas at work.",
-    "<b>1. It’s lifted off the ground.</b> The slab stands on <b>pilotis</b>, slim columns that leave the ground open so the park runs underneath. They’re painted dark, so the white block above seems to float.",
-    "<b>2. The frame does the work.</b> Concrete columns and floors carry the load, so the outside wall holds up nothing but itself. That’s what allows windows to run in long, unbroken strips.",
-    "<b>3. The two sides are different.</b> Bedrooms and corridors face east for the morning sun. Living rooms face west for the evening. You can read this from outside: low, even strips on one side, tall glazing on the other. (Widget pictures 1 and 2.)",
-    "<b>4. Shared life gets its own building.</b> A separate glazed block was planned for shared cooking, dining, childcare and exercise, joined to the flats by an enclosed bridge. You could walk to dinner without a coat. (Widget picture 5.)"
+    "<b>1. A shallow dome covers everything.</b> The roof is a <b>shell</b>, a thin curved surface that gets its strength from its shape rather than its thickness.",
+    "<b>2. The supports lean.</b> The dome sits on 36 Y-shaped concrete props standing outside the glass, one every ten degrees. Nothing holds the roof up from inside.",
+    "<b>3. The arena sinks.</b> The playing floor is about 3 m below the ground outside. The building looks low from the street, yet the top of the dome is about 21 m above the court.",
+    "<b>4. Light separates roof from room.</b> A band of glass runs all the way around under the dome’s edge. The wall there carries no roof load, so it can be fully glazed."
    ]
   },
   {
-   "title": "The clever section",
+   "title": "Making the dome",
    "blocks": [
-    "This is the part worth remembering, and the one to read beside the plans. Most apartment blocks stack identical floors with a corridor on every one. That wastes space, and most flats only get windows on one side.",
-    "Ginzburg noticed that not every room needs the same height. A living room feels better tall. A bedroom or bathroom is fine low. So he made the living rooms about 3.6 m high and the bedrooms and bathrooms about 2.3 m, then fitted them together like a puzzle.",
-    "Picture slicing through the upper part of the slab. On one side, <b>three low floors</b>. On the other, <b>two tall ones</b>. They add up to roughly the same height, so they lock together.",
-    "The middle low floor is the corridor. You open your front door from it and take a short stair, either up or down. If you go up, you reach a tall living room, with a low bedroom sitting above the corridor. Your neighbour goes down to the mirror image of the same flat.",
+    "This is the clever part. Nervi cut the dome into pieces small enough to make on site, at ground level, in reusable moulds. There were 1,620 of them, but only 19 different types.",
+    "The arithmetic is lovely. Twelve diamond shapes, plus one special piece for the crown, were each repeated 108 times. Six edge shapes were each repeated 36 times, matching the number of props. Add them up and you get exactly 1,620.",
+    "The pieces are <b>ferrocement</b>: layers of fine steel mesh filled with cement mortar, with no gravel in it. Because the steel is spread so evenly, the material can be extremely thin. These pieces are just 2.5 cm thick. Each is a shallow tray with turned-up edges.",
     {
-     "img": "fplan.png",
-     "cap": "The small flats. Left: the flat above. Middle: the corridor floor, with the front doors and stairs. Right: the flat below. A is the living room, B the sleeping area, C a small kitchen niche. From the 1930 Stroikom design."
+     "img": "riba.jpg",
+     "cap": "The dome under construction. The pale panels are the precast pieces. The dark lines between them are channels full of steel, waiting for concrete. At the edge, the channels gather towards each prop."
     },
-    "One corridor therefore serves the flats above and below it, and the living areas run right through the building, with air and light from both sides. Across the whole slab, two corridors do the job of five.",
-    "These small flats were the <b>F-type</b>, about 36 square metres each, and there were 32 of them. Below sat eight larger <b>K-type</b> family flats of about 90 square metres, each on two levels with a double-height living room. (Widget pictures 7 and 8 are the plans of both types, and 9 is the site plan.)"
+    "Now picture the sequence. The trays are set side by side on a light scaffold. The gaps between their edges form channels. Workers lay steel bars in the channels and fill them with concrete. Then they spread a layer about 3 cm thick over the whole top.",
+    "When it sets, the channels have become <b>ribs</b>, and ribs, trays and topping act as one. The trays are never taken away. They were the mould, and now they’re part of the structure and the finished ceiling too. This is called <b>permanent formwork</b>. Several sources say the dome went up in 40 days, though one engineering study says 30."
+   ]
+  },
+  {
+   "title": "Following the forces",
+   "blocks": [
+    "A dome wants to spread. Load pushes down on it, and its bottom edge tries to slide outwards. This is called <b>thrust</b>, and the flatter the dome, the stronger it gets. The Pantheon, already in your atlas, deals with it using very thick, heavy walls.",
+    "Nervi used an angle instead. Each prop leans at the same slope as the dome where the two meet, so the force carries straight on down the leg. The leaning legs do the job that the Pantheon’s walls do, with far less material.",
+    {
+     "img": "ytrestle.jpg",
+     "cap": "Two of the 36 props, before renovation. The arms of the Y meet the shell at its low points. Behind each leg is a slim upright post, the prop’s fourth member."
+    },
+    "The push still has to stop somewhere. At ground level the legs meet a concrete ring more than 80 m across. The thrust tries to stretch that ring, like a hoop around a barrel. Concrete is weak in tension, so steel cables in the ring were tightened to squeeze it in advance. That’s <b>prestressing</b>.",
+    "Look at the rippled edge again. It isn’t decoration. A thin flat rim would bend easily, just as a sheet of paper droops. Fold the paper and it stiffens. The ripple does the same for the shell, and it shows you exactly where the load comes down."
    ]
   },
   {
    "title": "Walking in",
    "blocks": [
+    "From the street you see muscle: thick, angled legs, and a roof pressing down on them. The public comes in at the upper gallery level, so you arrive high and look down into the bowl of seats.",
     {
-     "img": "corridor.jpg",
-     "cap": "The corridor before restoration: round columns, a full run of windows, and a line of front doors."
+     "img": "dome.jpg",
+     "cap": "Inside, looking across the court. The crossing ribs sweep up to a central opening, and daylight runs all round the edge."
     },
-    "The corridor isn’t a leftover space. It’s wide, it has daylight along its whole length, and the columns stand free of the wall, so you can see how the building is held up. The idea was that you’d stop and talk here. It’s closer to a street than a hallway. (Widget picture 3.)",
-    "Colour mattered too. Hinnerk Scheper, who taught at the Bauhaus, developed the colour scheme with his student Erich Borchert. Ginzburg was interested in how colour changes the feel of a small room, rather than in colour as decoration.",
-    "On the roof were a garden and a penthouse. It’s said to have been planned for shared use, but Milyutin, the client, ended up living there himself. (Widget picture 6, taken in 1973.)"
+    "Then you look up, and the weight has gone. Two sets of curving ribs cross each other and tighten towards the centre, like the head of a sunflower. The ribs are only about 5 cm wide on show and 15 cm deep. At the top is a raised ring, a <b>lantern</b>, which Nervi’s team used for ventilation, floodlights and speakers.",
+    "Because the glass band is bright, the dome’s edge seems to hover. The seats don’t touch it. One structural study describes the dome as completely independent of the stands, so you could think of this as two buildings: a bowl in the ground, and a lid standing over it on its own legs."
    ]
   },
   {
    "title": "What went wrong",
    "blocks": [
-    "The politics changed almost as soon as it was finished. Under Stalin, experiments in shared living fell from favour, along with the architecture that went with them. The shared dining room barely operated, the communal block ended up as a printing house, and people squeezed kitchens into flats designed without proper ones.",
-    "In the 1930s the open ground floor was filled in with more flats, so the building lost its lightness. (Widget picture 4 shows the front in the 1930s.) Then came the bitterest twist. Ginzburg had shaped his flats partly so they couldn’t be carved up between families. They were divided anyway.",
-    "By the 1990s it was rotting, and it spent years on lists of the world’s most endangered buildings. The rescue finally came from inside the family. Ginzburg’s grandson, the architect <b>Alexei Ginzburg</b>, led a restoration between 2017 and 2020. He removed most of the additions, reopened the ground floor and restored details such as the sliding windows and radiators. People live there again."
+    "Italian critics were cool at first. Many disliked the rush of Olympic building. Bruno Zevi, who did publish it, called it an enormous jellyfish and a squashed Pantheon. Magazines abroad were far keener.",
+    "The bigger problem was the method. It needed little machinery, but a great deal of patient handwork. That made sense when labour was cheap. As wages rose, the saving disappeared, and thin concrete shells slowly fell out of use.",
+    "The hall itself closed in 2018, and was damaged by neglect and vandals. Rome spent about 5 million euros on repairs. It reopened for matches in October 2023, with room for about 3,500 people once the work was finished. Basketball and volleyball teams play there again."
    ]
   },
   {
    "title": "What it changed",
    "blocks": [
-    "Le Corbusier studied the building in Moscow. Two decades later his <b>Unité d’Habitation</b> in Marseille used a close cousin of the idea: flats on two levels, wrapped around an internal street that appears only on some floors.",
-    "From there it spread. Denys Lasdun used a similar three-to-two section for luxury flats in London, a long way from its socialist beginnings. Habitat 67, which is already in your atlas, is often named as a relative too.",
-    "<b>The lesson that lasts:</b> work in section, not only in plan. A clever section can give small homes height, light and air that a floor plan alone never will.",
-    "<b>The caution:</b> a building can invite people to share, but it can’t make them. The shared spaces depended on someone running them, and when that stopped, so did the idea."
+    "Nervi went bigger almost at once. His Palazzo dello Sport, across Rome, spans about 100 m. In 1971 the Norfolk Scope arena in Virginia took the idea to about 130 m, again with leaning supports around the edge. He also worked with Harry Seidler on Australia Square in Sydney.",
+    "<b>The lesson that lasts:</b> design the making, not only the shape. The ceiling pattern is beautiful because it’s a record of how the pieces were joined.",
+    "<b>The caution:</b> a building method belongs to its time and place. Change the price of labour, and a clever answer can stop making sense."
    ]
   }
  ],
  "words": [
   [
-   "Skip-stop access",
-   "Corridors on only some floors, with flats climbing or dropping from their front doors. It saves space and lets flats reach both sides of the building."
+   "Ferrocement",
+   "Many layers of fine steel mesh in cement mortar, with no gravel. It can be made only 2 or 3 cm thick and in almost any shape."
   ],
   [
-   "Pilotis",
-   "Columns that lift a building and leave the ground open beneath it."
+   "Permanent formwork",
+   "A mould that stays in place after the concrete sets and becomes part of the building."
   ],
   [
-   "Social condenser",
-   "The Constructivist idea that a building could bring people together and change how they live."
+   "Thrust",
+   "The outward push at the base of an arch, vault or dome. Something has to resist it: heavy walls, leaning props or a tie."
   ]
  ],
- "think": "Would this section work for small flats in Melbourne today? What would get in the way: stairs inside a small flat, access for people who can’t climb them, or the cost?",
+ "think": "Nervi’s dome was cheap because hand labour was cheap. Today a robot or a 3D printer could make 1,620 different pieces. If repetition no longer saves money, what should decide the pattern?",
  "credits": [
-  "Photos, via Wikimedia Commons: long side by Retired electrician (CC0); corner by Svetlov Artem (CC0); corridor by G.oorthuys (CC BY-SA 4.0). Cropped and converted to greyscale.",
-  "Facts checked against narkomfin.ru, mos.ru, archi.ru and Wikipedia. Sources disagree on the completion date and some room heights.",
-  "Plan: Stroikom, 1930, scan from thecharnelhouse.org."
+  "Photos, via Wikimedia Commons: exterior after renovation by InfoSearcher999 (CC0); interior and cover by Francesca Lissoni (CC BY 4.0); props by Gabriel Fernandes (CC BY-SA 2.0); construction, 1958 publication, author unknown (public domain). Cropped and converted to greyscale.",
+  "Facts checked against the Nervi laboratory at Politecnico di Milano, Iori and Poretti (2005), Architectural Record (May 1958), ArchiDiAP, Sport & Impianti, a structural study at the Universitat Politècnica de València (read in summary), Artribune, Wanted in Rome, Turismo Roma and Wikipedia.",
+  "Sources disagree on the dome’s diameter (58.5 to 61 m), the cost (200 or 263 million lire) and the opening (most say October 1957, one says 1958). Iori and Poretti count 48 props, but every other source that gives a number says 36."
  ],
  "views": {
-  "plans": "https://archeyes.com/the-narkomfin-building-by-moisei-ginzburg-and-ignaty-milinis/",
+  "plans": "https://www.sporteimpianti.it/principale/tsport/rubriche-tsport/tstoria/roma-il-palazzetto-dello-sport-di-pier-luigi-nervi/",
   "photos": [
    [
-    "30/Moscow,_Narkomfin_building_in_May_2021_03.jpg",
-    "The morning side: corridors and bedrooms, raised on pilotis"
+    "d5/Palazzetto_dello_Sport_di_Pier_Luigi_Nervi_a_Roma_02.jpg",
+    "The whole building: thin shell, rippled edge, 36 props"
    ],
    [
-    "e1/Narkomfin_building_2020-07.jpg",
-    "The evening side: tall windows light the living rooms"
+    "18/Wiki-concrete_07-06-2025_10.jpg",
+    "Inside: crossing ribs rise to the central lantern",
+    960
    ],
    [
-    "b7/Inside_the_Narkomfin_building_designed_by_Moisei_Ginzburg_in_1928.jpg",
-    "A corridor, wide and daylit like an indoor street"
+    "9b/RIBA2843_Tetto_Palazzetto_dello_Sport_(Roma).jpg",
+    "Under construction: steel in the channels between trays",
+    754
+   ],
+   [
+    "52/Palazzetto_dello_Sport_(13180593533).jpg",
+    "Two Y-shaped props meeting the low points of the edge"
+   ],
+   [
+    "ff/Palazzetto_dello_Sport.JPG",
+    "Close up of the ribs and the diamond-shaped trays"
    ]
   ]
  },
- "lat": 55.7572,
- "lng": 37.5811
+ "lat": 41.9296,
+ "lng": 12.4707
 }

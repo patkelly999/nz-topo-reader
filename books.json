@@ -544,5 +544,18 @@
   "lng": 144.9717,
   "file": "042-royal-exhibition-building.epub",
   "size": 261290
+ },
+ {
+  "day": 44,
+  "slug": "palazzetto-dello-sport",
+  "name": "Palazzetto dello Sport",
+  "architects": "Annibale Vitellozzi and Pier Luigi Nervi",
+  "year": "1957",
+  "place": "Rome, Italy",
+  "term": "Ferrocement",
+  "lat": 41.9296,
+  "lng": 12.4707,
+  "file": "044-palazzetto-dello-sport.epub",
+  "size": 399743
  }
 ]
