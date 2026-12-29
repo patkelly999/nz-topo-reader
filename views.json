@@ -1,5 +1,36 @@
 [
  {
+  "id": "bagsvaerd-church",
+  "day": 45,
+  "name": "Bagsværd Church",
+  "architects": "Jørn Utzon",
+  "year": "1976",
+  "place": "Bagsværd, near Copenhagen, Denmark",
+  "plans": "https://archeyes.com/bagsvaerd-church-jorn-utzon/",
+  "photos": [
+   [
+    "c9/Bagsv%C3%A6rd_Church.12.jpg",
+    "Outside: framed panels and a roof that climbs in steps"
+   ],
+   [
+    "f3/Bagsv%C3%A6rd_Church_vaults.jpg",
+    "The vault rolls up from the entrance to the light slot"
+   ],
+   [
+    "e5/Bagsv%C3%A6rd_Church,13.jpg",
+    "The hidden window lights the curves from above"
+   ],
+   [
+    "e3/Bagsv%C3%A6rd_Kirke_-_church_interior_-_J%C3%B8rn_Utzon_-_panoramio.jpg",
+    "Facing the altar and its white brick screen"
+   ],
+   [
+    "39/Bagsv%C3%A6rd_Church-_Corridor.jpg",
+    "Side corridor: paired columns, deep beams, glass roof"
+   ]
+  ]
+ },
+ {
   "id": "palazzetto-dello-sport",
   "day": 44,
   "name": "Palazzetto dello Sport",

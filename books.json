@@ -557,5 +557,18 @@
   "lng": 12.4707,
   "file": "044-palazzetto-dello-sport.epub",
   "size": 399743
+ },
+ {
+  "day": 45,
+  "slug": "bagsvaerd-church",
+  "name": "Bagsværd Church",
+  "architects": "Jørn Utzon",
+  "year": "1976",
+  "place": "Bagsværd, near Copenhagen, Denmark",
+  "term": "Critical regionalism",
+  "lat": 55.7618,
+  "lng": 12.4445,
+  "file": "045-bagsvaerd-church.epub",
+  "size": 283169
  }
 ]
