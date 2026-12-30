@@ -1,5 +1,40 @@
 [
  {
+  "id": "van-nelle-factory",
+  "day": 46,
+  "name": "Van Nelle Factory",
+  "architects": "Brinkman & Van der Vlugt",
+  "year": "1931",
+  "place": "Rotterdam, Netherlands",
+  "plans": "https://www.metalocus.es/en/news/new-objectivity-van-nelle-fabriek-brinkman-van-der-vlugt",
+  "photos": [
+   [
+    "80/Overzicht_voorgevel_van_de_fabriek-_kantoorgebouw_en_tabaksfabriek_-_Rotterdam_-_20535952_-_RCE.jpg",
+    "Curved offices, stair tower, tea room and glass wall"
+   ],
+   [
+    "c5/Interieur%2C_tabaksfabriek%2C_zesde_verdieping%2C_overzicht_fabrieksruimte_met_vlakke_vloeren_en_achtzijdige_paddestoelkolommen_-_Rotterdam_-_20002441_-_RCE.jpg",
+    "Tobacco floor: mushroom columns and no beams"
+   ],
+   [
+    "a2/Interieur%2C_tabaksfabriek%2C_zesde_verdieping%2C_tussenruimte_voor_leidingen_tussen_kolom_en_vliesgevel%2C_paddestoelkolommen_-_Rotterdam_-_20002442_-_RCE.jpg",
+    "Columns stand back, so the glass runs past them"
+   ],
+   [
+    "3e/Exterieur_luchtbruggen_komend_uit_de_tabaksfabriek_richting_expeditiegebouw_%28Schiegebouw%29_-_Rotterdam_-_20002342_-_RCE.jpg",
+    "Conveyor bridges cross to the dispatch building"
+   ],
+   [
+    "20/Interieur%2C_de_nieuwe_kantoorinrichting_met_glazen_wanden_%28vergelijk_fotonummer_339.470%29_-_Rotterdam_-_20535956_-_RCE.jpg",
+    "New glass wall, set back from the original windows"
+   ],
+   [
+    "a6/Interieur%2C_gerestaureerde_tearoom%2C_overzicht_met_originele_wandklok%2C_plafondlamp_en_ronde_verwarming_-_Rotterdam_-_20002438_-_RCE.jpg",
+    "The round tea room on the roof"
+   ]
+  ]
+ },
+ {
   "id": "bagsvaerd-church",
   "day": 45,
   "name": "Bagsværd Church",

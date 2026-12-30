@@ -1,167 +1,174 @@
 {
- "day": 45,
- "slug": "bagsvaerd-church",
- "name": "Bagsværd Church",
- "architects": "Jørn Utzon",
- "year": "1976",
- "place": "Bagsværd, near Copenhagen, Denmark",
- "lat": 55.7618,
- "lng": 12.4445,
- "term": "Critical regionalism",
+ "day": 46,
+ "slug": "van-nelle-factory",
+ "name": "Van Nelle Factory",
+ "architects": "Brinkman & Van der Vlugt",
+ "year": "1931",
+ "place": "Rotterdam, Netherlands",
+ "lat": 51.9228,
+ "lng": 4.4336,
+ "term": "Mushroom slab",
  "facts": [
   [
    "Where",
-   "Taxvej, Bagsværd, about 12 km north-west of central Copenhagen"
+   "Van Nelleweg, beside the Delfshavense Schie canal, north-west Rotterdam"
   ],
   [
-   "Architect",
-   "Jørn Utzon, assisted by his son Jan Utzon"
+   "Architects",
+   "Jan Brinkman and Leendert van der Vlugt, with Mart Stam in the office"
   ],
   [
-   "Contractor",
-   "Christiani & Nielsen"
+   "Engineer",
+   "Jan Gerko Wiebenga"
+  ],
+  [
+   "Client",
+   "Cees van der Leeuw, for the Van Nelle company"
   ],
   [
    "Built",
-   "1973 to 1976, designed from about 1968"
+   "About 1926 to 1931"
   ],
   [
    "Type",
-   "Lutheran parish church"
+   "Tobacco, coffee and tea factory, now offices"
   ],
   [
    "Movement",
-   "Critical regionalism"
+   "Dutch modernism (Nieuwe Bouwen)"
   ]
  ],
- "oneline": "a plain kit of concrete panels outside, and a sky of hand-made concrete clouds inside.",
- "cover": "vaults.jpg",
+ "oneline": "take the beams out of the floor, and daylight can reach the middle of a factory.",
+ "cover": "bridges.jpg",
  "lead": {
-  "img": "exterior.jpg",
-  "cap": "The outside looks more like a grain store than a church. Notice the frame, the panels fixed to it, the glazed ridges, and how the roof climbs in steps."
+  "img": "overA.jpg",
+  "cap": "The curved office block leads your eye to the tobacco factory. Notice the white stair tower, the round tea room on top, and the long glass wall running away behind it."
  },
  "chapters": [
   {
    "title": "The problem",
    "blocks": [
-    "Bagsværd had been without a proper church for more than 400 years. The medieval one was pulled down in the 1530s, after the Reformation. From 1923 the parish made do with a converted parish house.",
-    "In 1966 <b>Jørn Utzon</b> left the Sydney Opera House, day 8 in your atlas, with the building unfinished. Little work was waiting for him in Denmark. Then the people of Bagsværd noticed his unbuilt design for the town centre at Farum, which was shown at a local exhibition in 1967. They asked if he would sketch a church.",
-    "The site is a long, narrow strip between a busy main road and a quiet residential street. The parish needed offices, meeting rooms and a youth section as well as the church itself. Money was limited.",
-    "Utzon’s first drawings said almost everything. One showed people on a beach under rolling clouds. Another showed the same people in a church, with the clouds turned into a ceiling. He later said the idea came to him on a beach in Hawaii, watching rows of long, round clouds blow in on the trade wind.",
-    "So how do you give a small parish a sky, on a tight site and a tight budget?"
+    "Van Nelle packed tobacco, coffee and tea. It wanted one new factory for all three, on open ground beside a canal, close to road and rail.",
+    "The client matters here. <b>Cees van der Leeuw</b> was a third-generation member of the family firm, and he wanted a building that showed his social ideals. One historian, Nina Rappaport, links those ideals to theosophy, a spiritual movement popular at the time. In practice they meant light, air, clean washrooms and sports fields for the people who worked there.",
+    "Michiel Brinkman drew the first plans, then died in 1925. His son Jan, an engineer, took over the office with the architect <b>Leendert van der Vlugt</b>, and they began the design again.",
+    "The brief pulled two ways. The machines were heavy, and needed strong, open floors. The people needed daylight. A normal frame gives you the first and spoils the second, because deep beams at the ceiling throw shadow into the room. So how do you make a floor that’s strong, open and bright?"
    ]
   },
   {
    "title": "The big moves",
    "blocks": [
-    "<b>1. One long bar.</b> Everything sits in a single rectangle, about 79 by 22 m. Church, small chapel, offices and parish rooms follow one another in a line, with courtyards cut in between.",
-    "<b>2. One measure.</b> The plan runs on a 2.2 m grid, called a <b>module</b>. It’s 36 modules long and 10 wide. The church takes a block of 10 by 10, so it’s a simple square of about 22 m.",
-    "<b>3. Corridors as walls.</b> A narrow, glass-roofed passage runs down each long side. It links the rooms, and it does structural work too.",
-    "<b>4. Ordinary outside, extraordinary inside.</b> Nearly everything is straight, repeated and made in a factory. The extra effort goes into the ceiling of the church."
+    "<b>1. One line, three heights.</b> Tobacco, coffee and tea sit end to end in a single long bar. Each has the number of floors its process needed: eight for tobacco, three for tea, and five or six for coffee, depending on how you count its double-height level.",
+    "<b>2. Stairs in between.</b> Stairs, lifts, washrooms and lockers are pulled out into towers between the sections. The work floors stay clear.",
+    "<b>3. Let things fall.</b> Raw goods went up first, and most of the work came down through the building.",
+    "<b>4. Glass on both sides.</b> The structure stands inside, so the outer wall is free to be almost all window."
    ]
   },
   {
-   "title": "The section",
+   "title": "The clever part: the floor",
    "blocks": [
-    "The key drawing is the <b>section</b>, a slice through the building from top to bottom. Picture it running the long way, from the door to the altar.",
-    "You come in under a low ceiling. It bulges down, then sweeps up in a big curve to the highest point of the church. A second curve then comes down towards the altar. Between the two is a tall slot, with a window across the full width of the room.",
+    "The architects first proposed floors with beams, and didn’t want to give them up. The engineer <b>Jan Gerko Wiebenga</b> argued for something else. He had studied American concrete factories in 1924. The client took his side.",
+    "Wiebenga’s floor is a <b>flat slab</b>: one even plate of concrete, with no beams under it. The hard part is where the plate meets the column. All the load from a wide area of floor arrives at one small spot, and the column wants to punch up through the slab, like a pencil through paper.",
+    "The answer is to widen the top of the column. An eight-sided shaft flares out into a broad cap, so the load spreads over a bigger area. That’s why these are called <b>mushroom columns</b>.",
     {
-     "img": "vaults.jpg",
-     "cap": "Looking up at the vault over the pews. The entrance is behind the timber screen, lower right. The ceiling starts low there and rolls up to the bright slot, top left. The fine lines are the marks of the boards it was cast against."
+     "img": "floor.jpg",
+     "cap": "The sixth floor of the tobacco factory, before it became offices. Look for a beam. There isn’t one. The ceiling runs flat from window to window, so light slides along it into the middle."
     },
-    "That window faces west and sits high up, behind the top of the first curve. Most services are in the morning, when no sunbeams come through it. What arrives is soft light from the sky. It falls down the slot, bounces from one white curve to the next, and is strongest around the altar. The curves aren’t only a picture of clouds. They’re a <b>reflector</b>.",
-    {
-     "img": "shaft.jpg",
-     "cap": "The slot seen from below, looking along the vaults. The window itself stays hidden. You see only the surface it lights."
-    },
-    "Utzon said that light was the most important feature of the church. Sound helped to shape the ceiling too, and the acoustics are widely praised."
+    "In the tobacco section the columns stand on a grid of 5.75 by 5.75 m. The flat ceiling did three jobs. It let light travel deep into the room. It let machines and pipes go anywhere. And it saved height. The restoration architect Wessel de Jonge puts the saving at about half a metre on each floor."
    ]
   },
   {
-   "title": "How it stands up",
+   "title": "The wall that hangs",
    "blocks": [
-    "The ceiling is a set of thin concrete <b>shells</b>. They curve along the length of the church, but run dead straight across it, spanning 17 m from side to side. Think of a sheet of corrugated iron. Flat, it would flop. Curved, it can carry itself across a gap.",
-    "The curves are parts of circles, joined together. That kept the geometry simple, as at Sydney. But the making was the opposite. Sydney’s shells were built from repeated precast pieces. Here, carpenters made timber moulds of narrow boards, held up on a forest of props. Steel mesh was laid over them, and <b>sprayed concrete</b> was blown on in place. Then it was painted white, with the board marks left showing.",
-    "What holds the ends? On each side the shells rest on concrete walls, carried by rows of paired columns. Each pair straddles a corridor, with deep beams tying the two columns together. Utzon compared them to <b>flying buttresses</b>, the props that brace a Gothic church from outside. So the passage is also the brace.",
+    "Now look at the edge. The last row of columns stands back from the outside, and the slab carries on past it. This overhang, or <b>cantilever</b>, helps to balance the load on the slab. It also means there’s no column in the wall at all.",
+    "So the wall carries nothing but itself. It’s a <b>curtain wall</b>, a thin skin hung from the edges of the floors. It has slim steel uprights about 1 m apart, single panes of glass, and a band of insulated metal panels at each floor. The floors are about 3.7 m apart. Compare the Fagus Factory, day 16 in your atlas, where brick piers still stand between the windows. Here the glass runs on without a break.",
     {
-     "img": "corridor.jpg",
-     "cap": "A side corridor. Paired columns, deep cross beams, white precast panels between, and a glass roof above. The beams stiffen the frame and shade the passage."
+     "img": "edge.jpg",
+     "cap": "Between column and glass. The gap was left for pipes and heating, so the services follow the wall and don’t clutter the room. Notice how thin the steel frames are beside the concrete."
     },
-    "One surprise: the clouds don’t keep the rain off. Above them is a separate, light metal roof on timber. Outside, only the stepped roofline and the pattern of glazed tiles hint at the curves."
+    "The wall was put together from the inside, using parts made in advance. The solid panels were a sandwich filled with compressed peat."
    ]
   },
   {
-   "title": "Walking in",
+   "title": "Moving through it",
    "blocks": [
-    "You approach across grass, between birch trees. The door isn’t on the centre line. It’s at a corner, so you see the building at an angle first.",
-    "You pass through a small entrance court, then a screen of timber and glass, then the low part of the ceiling. Only after that does the space open up above you.",
+    "Follow the tobacco. Leaves were unloaded low down, then lifted to the seventh floor to ferment. Conveyors brought them back down for drying and cutting, and they were packed on the middle floors.",
+    "The finished packets left sideways. Glazed bridges slope across the internal street to the dispatch building by the canal. They were only there to carry conveyors, yet they became the picture everyone remembers.",
     {
-     "img": "altar.jpg",
-     "cap": "Facing the altar. The openwork screen is thin brick set on edge in triangles, then painted white. Colour comes from the textiles by Lin Utzon, the architect’s daughter."
+     "img": "bridges.jpg",
+     "cap": "Two conveyor bridges cross in front of a stair tower. They were built for goods, so a slope was no trouble. The slim trusses show through the glass."
     },
-    "The materials are few. Floor, altar, font and pulpit are pale precast concrete. The pews and the organ case are timber. In the corridors, with only sky overhead, sun and beam shadows move along the white walls all day."
+    "People had their own path. Men and women used separate stairs, with their own washrooms and lockers. That tells you about 1920s social rules as well as good hygiene. Each tower has its own form of stair, and its glass gives you a view as you climb.",
+    "Two parts break the straight lines. The office block bends to follow the entrance road, and a round glass tea room sits on the roof. <b>Mart Stam</b>, a strict modernist who worked in the office from 1926 to 1928, disliked both. The tea room was nicknamed the “bonbon box”."
    ]
   },
   {
    "title": "What went wrong, or changed",
    "blocks": [
-    "Building didn’t start until 1973, six or seven years after the first contact. Wikipedia’s account says the size was cut by 10 per cent, and that the church ministry tried to stop the job over money. The contractor was already on site, so work went ahead.",
-    "The floor changed too. Early drawings show it sloping down to the altar. It was built flat, and the reason isn’t clear.",
-    "The outside still divides people. Even the national tourist guide says it looks more like an industrial plant than a house of prayer. The planting in the courtyard grew so thick that it stole light from the rooms. A new garden was laid out in 2006."
+    "A single sheet of glass is a poor coat. The windows had no draught seals. Staff had portable screens against draughts, and blinds they could adjust themselves. The peat panels didn’t cope well with the climate and were later replaced.",
+    "The company was sold in 1989 and production ended in the 1990s. Then came a harder question: how do you make comfortable offices behind a wall like this without ruining it?",
+    "The team led by <b>Wessel de Jonge</b>, working from 1999 to 2004, repaired the old skin and built a second one inside it. On the north-east side, a new wall of double glazing stands about 2.5 m back. The strip between is the corridor. It’s allowed to be a bit warmer or cooler than the offices, so it works as a <b>buffer</b>. On the south-west side the gap is only about 0.8 m, with blinds inside it.",
+    {
+     "img": "office.jpg",
+     "cap": "After the conversion. The new glass wall, right, stands well back from the original windows, left. You can see the old skin, the new one, and the space that does the work between them."
+    },
+    "The new frames are aluminium, so you can tell them from the old steel. The old wall kept its thin lines because it no longer had to do everything."
    ]
   },
   {
    "title": "What it changed",
    "blocks": [
-    "In 1983 the historian <b>Kenneth Frampton</b> used this church as a key example in his essay on <b>critical regionalism</b>. He worried that modern building was becoming the same everywhere. His answer wasn’t to copy old local styles, but to use modern methods and bend them to light, place, craft and culture.",
-    "At Bagsværd, the outer shell is rational, modular and cheap. The inner shell is hand-made and, in Frampton’s word, “uneconomic”. He also saw a hint of the Chinese pagoda roof in the vaults. Later researchers have linked the plan to Chinese monasteries, which Utzon had studied. So the “region” here is wider than Denmark, and at least one critic calls the church “cross-regional” instead.",
-    "<b>The lesson that lasts:</b> you don’t need to spend evenly. Save on the parts that repeat, and spend on the one that matters.",
-    "<b>The caution:</b> a building that hides its best idea depends on people coming inside. Many won’t."
+    "Le Corbusier visited soon after it opened. In 1932 he called it the most beautiful spectacle of the modern age. In 2014 UNESCO made it a World Heritage Site.",
+    "<b>The lesson that lasts:</b> structure and daylight are one decision. The famous wall is only possible because of a choice about the floor.",
+    "<b>The caution:</b> the credit is tangled. Stam left after a dispute over who had designed it, and Wiebenga’s part is often missed. Buildings this clear are rarely the work of one person."
    ]
   }
  ],
  "words": [
   [
-   "Critical regionalism",
-   "An approach that uses modern building methods but shapes them to local light, landscape, craft and culture, without copying old styles."
+   "Mushroom slab",
+   "A flat concrete floor with no beams, held on columns that flare out at the top to spread the load."
   ],
   [
-   "Module",
-   "One chosen measure, repeated to set out a whole building. Here it’s 2.2 m, and it sizes the frames, panels and rooms."
+   "Curtain wall",
+   "An outer wall that hangs from the structure and carries only its own weight."
   ],
   [
-   "Sprayed concrete",
-   "Concrete blown through a hose onto mesh and a mould. It suits thin, curved shapes that would be hard to pour."
+   "Buffer zone",
+   "An in-between space that’s neither fully indoors nor outdoors in temperature. It protects the rooms behind it."
   ]
  ],
- "think": "Utzon put most of the effort into one ceiling and kept the rest plain. On your current project, if you could make only one element by hand, which one would it be, and what would you simplify to pay for it?",
+ "think": "Think of a section you’re drawing now. If you took out the edge beam, what could the wall become, and what would you have to give up to get it?",
  "credits": [
-  "Photos, via Wikimedia Commons: exterior and light slot by Erik Christensen (CC BY-SA 3.0); vaults (also the cover) and corridor by seier+seier (CC BY 2.0); altar by Jens Cederskjold (CC BY 3.0). Cropped and converted to greyscale.",
-  "Facts checked against Utzon’s own text on ArchEyes, John Pardey in Architecture Today, Michael Asgaard Andersen in Nordisk Arkitekturforskning (2005), Dansk Industri’s concrete guide, Chiu, Goad, Myers and Kılınçer on Utzon’s Chinese and Japanese sources (read partly in summary), Arquitectura Viva, the parish website, Lex and Trap Danmark, VisitDenmark and Wikipedia.",
-  "Sources disagree on the shell thickness: 8 to 10 cm (Pardey, Dansk Industri), 12 cm (Utzon) or 15 cm (Arquitectura Viva). The parish dates its agreement with Utzon to 1966, while other accounts put the first contact in 1967. Arquitectura Viva says building began in 1969, but most say 1973. Most say the roof is aluminium, one says fibre cement."
+  "Photos, via Wikimedia Commons (Rijksdienst voor het Cultureel Erfgoed): conveyor bridges (also the cover), tobacco factory floor and column edge by Gerard Dukker, 1997; exterior and new offices by Kris Roderburg, 2011. All CC BY-SA 4.0. Cropped and converted to greyscale.",
+  "Facts checked against Ayón, Pottgiesser and Richards, Reglazing Modernism (2019); Wessel de Jonge on Dutch concrete heritage; Nina Rappaport in L’Architecture d’Aujourd’hui; the ICOMOS evaluation and UNESCO listing (2014); Architecture Guide NL; Vielfalt der Moderne; Broekbakema; and Wikipedia.",
+  "Sources disagree on several points. Building dates run from 1925 or 1926 to 1930 or 1931. The height saved by the flat slabs is given as 3.5 m in all (de Jonge) or 1.5 m (a Spanish study). ICOMOS describes girders under the floors, but the engineering sources and the photos show none. The end of production is given as 1996 or 1998. Le Corbusier’s words appear in several translations."
  ],
  "views": {
-  "plans": "https://archeyes.com/bagsvaerd-church-jorn-utzon/",
+  "plans": "https://www.metalocus.es/en/news/new-objectivity-van-nelle-fabriek-brinkman-van-der-vlugt",
   "photos": [
    [
-    "c9/Bagsv%C3%A6rd_Church.12.jpg",
-    "Outside: framed panels and a roof that climbs in steps"
+    "80/Overzicht_voorgevel_van_de_fabriek-_kantoorgebouw_en_tabaksfabriek_-_Rotterdam_-_20535952_-_RCE.jpg",
+    "Curved offices, stair tower, tea room and glass wall"
    ],
    [
-    "f3/Bagsv%C3%A6rd_Church_vaults.jpg",
-    "The vault rolls up from the entrance to the light slot"
+    "c5/Interieur%2C_tabaksfabriek%2C_zesde_verdieping%2C_overzicht_fabrieksruimte_met_vlakke_vloeren_en_achtzijdige_paddestoelkolommen_-_Rotterdam_-_20002441_-_RCE.jpg",
+    "Tobacco floor: mushroom columns and no beams"
    ],
    [
-    "e5/Bagsv%C3%A6rd_Church,13.jpg",
-    "The hidden window lights the curves from above"
+    "a2/Interieur%2C_tabaksfabriek%2C_zesde_verdieping%2C_tussenruimte_voor_leidingen_tussen_kolom_en_vliesgevel%2C_paddestoelkolommen_-_Rotterdam_-_20002442_-_RCE.jpg",
+    "Columns stand back, so the glass runs past them"
    ],
    [
-    "e3/Bagsv%C3%A6rd_Kirke_-_church_interior_-_J%C3%B8rn_Utzon_-_panoramio.jpg",
-    "Facing the altar and its white brick screen"
+    "3e/Exterieur_luchtbruggen_komend_uit_de_tabaksfabriek_richting_expeditiegebouw_%28Schiegebouw%29_-_Rotterdam_-_20002342_-_RCE.jpg",
+    "Conveyor bridges cross to the dispatch building"
    ],
    [
-    "39/Bagsv%C3%A6rd_Church-_Corridor.jpg",
-    "Side corridor: paired columns, deep beams, glass roof"
+    "20/Interieur%2C_de_nieuwe_kantoorinrichting_met_glazen_wanden_%28vergelijk_fotonummer_339.470%29_-_Rotterdam_-_20535956_-_RCE.jpg",
+    "New glass wall, set back from the original windows"
+   ],
+   [
+    "a6/Interieur%2C_gerestaureerde_tearoom%2C_overzicht_met_originele_wandklok%2C_plafondlamp_en_ronde_verwarming_-_Rotterdam_-_20002438_-_RCE.jpg",
+    "The round tea room on the roof"
    ]
   ]
  }

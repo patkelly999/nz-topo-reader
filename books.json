@@ -570,5 +570,18 @@
   "lng": 12.4445,
   "file": "045-bagsvaerd-church.epub",
   "size": 283169
+ },
+ {
+  "day": 46,
+  "slug": "van-nelle-factory",
+  "name": "Van Nelle Factory",
+  "architects": "Brinkman & Van der Vlugt",
+  "year": "1931",
+  "place": "Rotterdam, Netherlands",
+  "term": "Mushroom slab",
+  "lat": 51.9228,
+  "lng": 4.4336,
+  "file": "046-van-nelle-factory.epub",
+  "size": 393785
  }
 ]
