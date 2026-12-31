@@ -1,174 +1,171 @@
 {
- "day": 46,
- "slug": "van-nelle-factory",
- "name": "Van Nelle Factory",
- "architects": "Brinkman & Van der Vlugt",
- "year": "1931",
- "place": "Rotterdam, Netherlands",
- "lat": 51.9228,
- "lng": 4.4336,
- "term": "Mushroom slab",
+ "day": 47,
+ "slug": "berlin-philharmonie",
+ "name": "Berlin Philharmonie",
+ "architects": "Hans Scharoun",
+ "year": "1963",
+ "place": "Berlin, Germany",
+ "lat": 52.51,
+ "lng": 13.3697,
+ "term": "Vineyard hall",
  "facts": [
   [
    "Where",
-   "Van Nelleweg, beside the Delfshavense Schie canal, north-west Rotterdam"
+   "Herbert-von-Karajan-Strasse, on the southern edge of the Tiergarten"
   ],
   [
-   "Architects",
-   "Jan Brinkman and Leendert van der Vlugt, with Mart Stam in the office"
+   "Architect",
+   "Hans Scharoun, with Edgar Wisniewski in the team"
   ],
   [
-   "Engineer",
-   "Jan Gerko Wiebenga"
+   "Acoustics",
+   "Lothar Cremer, Technical University of Berlin"
   ],
   [
-   "Client",
-   "Cees van der Leeuw, for the Van Nelle company"
+   "For",
+   "The Berlin Philharmonic Orchestra"
   ],
   [
    "Built",
-   "About 1926 to 1931"
+   "1960 to 1963"
   ],
   [
    "Type",
-   "Tobacco, coffee and tea factory, now offices"
+   "Concert hall"
   ],
   [
    "Movement",
-   "Dutch modernism (Nieuwe Bouwen)"
+   "Organic architecture"
   ]
  ],
- "oneline": "take the beams out of the floor, and daylight can reach the middle of a factory.",
- "cover": "bridges.jpg",
+ "oneline": "put the orchestra in the middle, then let everything else, from the seats to the roofline, grow out from it.",
+ "cover": "cover.jpg",
  "lead": {
-  "img": "overA.jpg",
-  "cap": "The curved office block leads your eye to the tobacco factory. Notice the white stair tower, the round tea room on top, and the long glass wall running away behind it."
+  "img": "aerial.jpg",
+  "cap": "The hall from above. Notice that there’s no main front. The roof sags and climbs like a tent, because it follows the ceiling of the room below."
  },
  "chapters": [
   {
    "title": "The problem",
    "blocks": [
-    "Van Nelle packed tobacco, coffee and tea. It wanted one new factory for all three, on open ground beside a canal, close to road and rail.",
-    "The client matters here. <b>Cees van der Leeuw</b> was a third-generation member of the family firm, and he wanted a building that showed his social ideals. One historian, Nina Rappaport, links those ideals to theosophy, a spiritual movement popular at the time. In practice they meant light, air, clean washrooms and sports fields for the people who worked there.",
-    "Michiel Brinkman drew the first plans, then died in 1925. His son Jan, an engineer, took over the office with the architect <b>Leendert van der Vlugt</b>, and they began the design again.",
-    "The brief pulled two ways. The machines were heavy, and needed strong, open floors. The people needed daylight. A normal frame gives you the first and spoils the second, because deep beams at the ceiling throw shadow into the room. So how do you make a floor that’s strong, open and bright?"
+    "The orchestra’s old hall, a converted skating rink, was destroyed in an air raid in January 1944. In 1956 West Berlin held a competition for a new one. The brief asked for about two thousand seats and a <b>reverberation time</b> of two seconds. That’s how long a sound takes to die away after it stops.",
+    "There was a safe answer. Many of the best-loved older halls are <b>shoeboxes</b>: long, narrow rooms with the orchestra at one end. The side walls are close, so they send sound back to you quickly. But most of the audience ends up a long way off, all facing the same way.",
+    "Scharoun started from people. He asked if it was an accident that people form a circle whenever music is improvised. So he put the orchestra near the middle and the audience all round it. The jury chose his design by nine votes to four, and the conductor Herbert von Karajan backed it strongly.",
+    "The site then changed. The hall was first meant for Wilmersdorf, in the west of the city. In 1959 it moved to the edge of the Tiergarten, as the first piece of a new cultural quarter. The foundation stone was laid in September 1960. Less than a year later the Berlin Wall went up close by. A hall meant for the centre of a whole city opened, on 15 October 1963, at the edge of half of one."
    ]
   },
   {
    "title": "The big moves",
    "blocks": [
-    "<b>1. One line, three heights.</b> Tobacco, coffee and tea sit end to end in a single long bar. Each has the number of floors its process needed: eight for tobacco, three for tea, and five or six for coffee, depending on how you count its double-height level.",
-    "<b>2. Stairs in between.</b> Stairs, lifts, washrooms and lockers are pulled out into towers between the sections. The work floors stay clear.",
-    "<b>3. Let things fall.</b> Raw goods went up first, and most of the work came down through the building.",
-    "<b>4. Glass on both sides.</b> The structure stands inside, so the outer wall is free to be almost all window."
+    "<b>1. Music in the middle.</b> The orchestra isn’t at the exact centre. One Spanish study puts about 70 per cent of the audience in front, with the rest behind and at the sides.",
+    "<b>2. Break up the crowd.</b> The seats are split into blocks, set at different heights and angles. You belong to a small group, not a sea of heads.",
+    "<b>3. Lift the hall.</b> The room is raised, and the foyer slides in underneath.",
+    "<b>4. Work from the inside out.</b> The outside is what’s left when the inside is right. Asked about the outside, Scharoun replied, “Does it have a façade?”"
    ]
   },
   {
-   "title": "The clever part: the floor",
+   "title": "The clever part: the vineyard",
    "blocks": [
-    "The architects first proposed floors with beams, and didn’t want to give them up. The engineer <b>Jan Gerko Wiebenga</b> argued for something else. He had studied American concrete factories in 1924. The client took his side.",
-    "Wiebenga’s floor is a <b>flat slab</b>: one even plate of concrete, with no beams under it. The hard part is where the plate meets the column. All the load from a wide area of floor arrives at one small spot, and the column wants to punch up through the slab, like a pencil through paper.",
-    "The answer is to widen the top of the column. An eight-sided shaft flares out into a broad cap, so the load spreads over a bigger area. That’s why these are called <b>mushroom columns</b>.",
+    "Scharoun described the hall as a valley. The orchestra is at the bottom, and terraced vineyards climb the slopes around it. The ceiling above is the sky.",
     {
-     "img": "floor.jpg",
-     "cap": "The sixth floor of the tobacco factory, before it became offices. Look for a beam. There isn’t one. The ceiling runs flat from window to window, so light slides along it into the middle."
+     "img": "hall.jpg",
+     "cap": "Look at the pale walls between the blocks of seats. Each one holds up a terrace, and also throws sound across to the listeners nearby."
     },
-    "In the tobacco section the columns stand on a grid of 5.75 by 5.75 m. The flat ceiling did three jobs. It let light travel deep into the room. It let machines and pipes go anywhere. And it saved height. The restoration architect Wessel de Jonge puts the saving at about half a metre on each floor."
+    "It’s a lovely picture, but it made a hard acoustic problem. Lothar Cremer, the acoustician, first tried to talk Scharoun out of it. Instruments and voices don’t send sound equally in every direction. And in a wide room, the side walls are too far away to help.",
+    "What’s missing is the <b>early reflection</b>. This is sound that bounces off a surface close by and reaches you just after the direct sound. Your ear blends the two, so the music feels fuller and closer. If the bounce comes too late, you may hear it as an echo.",
+    "The terraces solve this. Every change of level needs a low wall, and every low wall can be a reflector. So the hall makes its own side walls, in small pieces, right where people sit. The thing that shapes the crowd also shapes the sound. This is now called a <b>vineyard hall</b>."
    ]
   },
   {
-   "title": "The wall that hangs",
+   "title": "The ceiling",
    "blocks": [
-    "Now look at the edge. The last row of columns stands back from the outside, and the slab carries on past it. This overhang, or <b>cantilever</b>, helps to balance the load on the slab. It also means there’s no column in the wall at all.",
-    "So the wall carries nothing but itself. It’s a <b>curtain wall</b>, a thin skin hung from the edges of the floors. It has slim steel uprights about 1 m apart, single panes of glass, and a band of insulated metal panels at each floor. The floors are about 3.7 m apart. Compare the Fagus Factory, day 16 in your atlas, where brick piers still stand between the windows. Here the glass runs on without a break.",
+    "Now picture the section. The floor is a bowl, rising away from the orchestra. The ceiling does the opposite. It’s highest over the players, at about 22 m, and comes down towards the back rows in three <b>convex</b> curves, bulging into the room.",
+    "A dome would gather sound into one spot. A convex surface spreads it out. This tent shape sends sound to the far seats while avoiding a hot spot in the middle.",
+    "But 22 m is too high for the players. They need to hear each other, and a reflection from up there comes back late. So ten curved polyester panels, known as <b>clouds</b>, hang about 12 m above the platform.",
     {
-     "img": "edge.jpg",
-     "cap": "Between column and glass. The gap was left for pipes and heating, so the services follow the wall and don’t clutter the room. Notice how thin the steel frames are beside the concrete."
+     "img": "clouds.jpg",
+     "cap": "The clouds hang low over the players and return their sound quickly. Notice that the platform has angled sides, and that seats rise directly behind the choir."
     },
-    "The wall was put together from the inside, using parts made in advance. The solid panels were a sandwich filled with compressed peat."
+    "The ceiling also carries 136 small pyramids that soak up low notes. The height isn’t for show either. The Philharmonic’s own account gives about 10 cubic metres of air for each listener, which the long reverberation needs. The farthest seat is only about 30 m from the platform, though sources give anything from 28 to 35 m."
    ]
   },
   {
    "title": "Moving through it",
    "blocks": [
-    "Follow the tobacco. Leaves were unloaded low down, then lifted to the seventh floor to ferment. Conveyors brought them back down for drying and cutting, and they were packed on the middle floors.",
-    "The finished packets left sideways. Glazed bridges slope across the internal street to the dispatch building by the canal. They were only there to carry conveyors, yet they became the picture everyone remembers.",
+    "You come in low, under the hall. The foyer’s ceiling is the underside of the seating, so it folds and tilts above you. Thick, slanting columns come down through the space to carry it.",
     {
-     "img": "bridges.jpg",
-     "cap": "Two conveyor bridges cross in front of a stair tower. They were built for goods, so a slope was no trouble. The slim trusses show through the glass."
+     "img": "foyer.jpg",
+     "cap": "The foyer. The folded white ceiling is the bottom of the hall. Look at how the columns lean, and how the whole weight of the room seems to hover."
     },
-    "People had their own path. Men and women used separate stairs, with their own washrooms and lockers. That tells you about 1920s social rules as well as good hygiene. Each tower has its own form of stair, and its glass gives you a view as you climb.",
-    "Two parts break the straight lines. The office block bends to follow the entrance road, and a round glass tea room sits on the roof. <b>Mart Stam</b>, a strict modernist who worked in the office from 1926 to 1928, disliked both. The tea room was nicknamed the “bonbon box”."
+    "There’s no grand staircase on an axis. Instead, stairs split, turn and cross like bridges, each heading for a different part of the terraces. Regular visitors still get lost. But the crowd splits up as it climbs, and you arrive in the hall at your own small block.",
+    {
+     "img": "stairs.jpg",
+     "cap": "The stairs in 1965. Flights leave in several directions from one landing. Notice the open levels, so you can always see other people moving."
+    },
+    "Then the space opens up. You’ve gone from a low, scattered room to a tall one with a single focus. Coloured glass by Alexander Camaro and stone floors with mosaics by Erich F. Reuter give you landmarks along the way."
    ]
   },
   {
    "title": "What went wrong, or changed",
    "blocks": [
-    "A single sheet of glass is a poor coat. The windows had no draught seals. Staff had portable screens against draughts, and blinds they could adjust themselves. The peat panels didn’t cope well with the climate and were later replaced.",
-    "The company was sold in 1989 and production ended in the 1990s. Then came a harder question: how do you make comfortable offices behind a wall like this without ruining it?",
-    "The team led by <b>Wessel de Jonge</b>, working from 1999 to 2004, repaired the old skin and built a second one inside it. On the north-east side, a new wall of double glazing stands about 2.5 m back. The strip between is the corridor. It’s allowed to be a bit warmer or cooler than the offices, so it works as a <b>buffer</b>. On the south-west side the gap is only about 0.8 m, with blinds inside it.",
-    {
-     "img": "office.jpg",
-     "cap": "After the conversion. The new glass wall, right, stands well back from the original windows, left. You can see the old skin, the new one, and the space that does the work between them."
-    },
-    "The new frames are aluminium, so you can tell them from the old steel. The old wall kept its thin lines because it no longer had to do everything."
+    "Money ran short. The first estimate was 7 million marks, and the final cost was about 17.5 million. The polyester panels planned for the outside cost too much, so the concrete was simply painted ochre. In time it cracked, and some of the steel inside was exposed. The gold <b>anodised aluminium</b> you see today was added around 1978 to 1981, after his death in 1972.",
+    "The sound needed work too. Musicians weren’t happy at first, and the hall was adjusted. In 1975 the platform was raised. In 1991 a piece of the plaster ceiling fell, and the whole ceiling was replaced.",
+    "In May 2008, repair work set the roof build-up on fire. About a quarter of the roof burned. But the roof has two concrete shells, one above the other. The outer one held, the hall below was barely touched, and concerts were back within weeks."
    ]
   },
   {
    "title": "What it changed",
    "blocks": [
-    "Le Corbusier visited soon after it opened. In 1932 he called it the most beautiful spectacle of the modern age. In 2014 UNESCO made it a World Heritage Site.",
-    "<b>The lesson that lasts:</b> structure and daylight are one decision. The famous wall is only possible because of a choice about the floor.",
-    "<b>The caution:</b> the credit is tangled. Stam left after a dispute over who had designed it, and Wiebenga’s part is often missed. Buildings this clear are rarely the work of one person."
+    "Berliners joked about “Karajan’s circus”. Then the world copied it. Suntory Hall in Tokyo, Walt Disney Concert Hall in Los Angeles and the Philharmonie de Paris all have vineyard seating. So does the Elbphilharmonie, day 37 in your atlas, where the terraces are stacked much more steeply.",
+    "<b>The lesson that lasts:</b> one element can do several jobs. A terrace wall holds up seats, makes a group, and carries sound.",
+    "<b>The caution:</b> the plan isn’t equal for everyone. Behind the orchestra you see the conductor’s face, but you hear a different balance. That’s the price of putting everyone in one circle."
    ]
   }
  ],
  "words": [
   [
-   "Mushroom slab",
-   "A flat concrete floor with no beams, held on columns that flare out at the top to spread the load."
+   "Vineyard hall",
+   "A concert hall where the audience sits in terraced blocks around the orchestra, and the low walls between the blocks reflect sound."
   ],
   [
-   "Curtain wall",
-   "An outer wall that hangs from the structure and carries only its own weight."
+   "Early reflection",
+   "Sound that bounces off a nearby surface and reaches you just after the direct sound. It makes music feel fuller and closer."
   ],
   [
-   "Buffer zone",
-   "An in-between space that’s neither fully indoors nor outdoors in temperature. It protects the rooms behind it."
+   "Convex",
+   "Curving outwards, towards you. A convex ceiling spreads sound, while a concave one gathers it."
   ]
  ],
- "think": "Think of a section you’re drawing now. If you took out the edge beam, what could the wall become, and what would you have to give up to get it?",
+ "think": "Pick a room you’re designing where people gather. If you drew the group first and the walls last, what shape would the room be?",
  "credits": [
-  "Photos, via Wikimedia Commons (Rijksdienst voor het Cultureel Erfgoed): conveyor bridges (also the cover), tobacco factory floor and column edge by Gerard Dukker, 1997; exterior and new offices by Kris Roderburg, 2011. All CC BY-SA 4.0. Cropped and converted to greyscale.",
-  "Facts checked against Ayón, Pottgiesser and Richards, Reglazing Modernism (2019); Wessel de Jonge on Dutch concrete heritage; Nina Rappaport in L’Architecture d’Aujourd’hui; the ICOMOS evaluation and UNESCO listing (2014); Architecture Guide NL; Vielfalt der Moderne; Broekbakema; and Wikipedia.",
-  "Sources disagree on several points. Building dates run from 1925 or 1926 to 1930 or 1931. The height saved by the flat slabs is given as 3.5 m in all (de Jonge) or 1.5 m (a Spanish study). ICOMOS describes girders under the floors, but the engineering sources and the photos show none. The end of production is given as 1996 or 1998. Le Corbusier’s words appear in several translations."
+  "Photos, via Wikimedia Commons: view from above (also the cover) by Raimond Spekking, 2007, CC BY-SA 4.0; hall and foyer by Gunnar Klack, 2024, CC BY-SA 4.0; orchestra and clouds by Andreas Praefcke, public domain; stairs by Willy Pragher, 1965, Landesarchiv Baden-Württemberg, CC BY 4.0. Cropped and converted to greyscale.",
+  "Facts checked against the Berliner Philharmoniker’s pages on the architecture and acoustics, and their Google Arts and Culture story; Beata Kornatowska in Przegląd Zachodni (2017); Leo Beranek on concert halls (2014); Ribot Manzano in REIA (2023); a study of the hall by María Teresa Solbes Francisco (Valencia); the insurers’ report on the fire in Schadenprisma (2009); Metropolis; Metalocus; berlin.de; and the Getty.",
+  "Sources disagree on several points. The number of seats is given as 2,218, 2,250, 2,440 and several figures between. The competition win is dated 1956 or January 1957. The hall’s volume is 26,000 cubic metres (the Philharmonic) or 21,000 (Solbes Francisco). Beranek puts over 40 per cent of the audience behind and beside the platform, not 30. The gold cladding is dated 1978 to 1981 or 1979 to 1981."
  ],
  "views": {
-  "plans": "https://www.metalocus.es/en/news/new-objectivity-van-nelle-fabriek-brinkman-van-der-vlugt",
+  "plans": "https://www.metalocus.es/en/news/berliner-philharmonie-history-and-new-concept",
   "photos": [
    [
-    "80/Overzicht_voorgevel_van_de_fabriek-_kantoorgebouw_en_tabaksfabriek_-_Rotterdam_-_20535952_-_RCE.jpg",
-    "Curved offices, stair tower, tea room and glass wall"
+    "62/Philharmonie_und_Kammermusiksaal_Berlin_-_von_oben.jpg",
+    "Tent roofs from above: the main hall is on the right"
    ],
    [
-    "c5/Interieur%2C_tabaksfabriek%2C_zesde_verdieping%2C_overzicht_fabrieksruimte_met_vlakke_vloeren_en_achtzijdige_paddestoelkolommen_-_Rotterdam_-_20002441_-_RCE.jpg",
-    "Tobacco floor: mushroom columns and no beams"
+    "a9/2024-05-19-Berliner-Philharmonie.jpg",
+    "Terraced seat blocks, with low walls that reflect sound"
    ],
    [
-    "a2/Interieur%2C_tabaksfabriek%2C_zesde_verdieping%2C_tussenruimte_voor_leidingen_tussen_kolom_en_vliesgevel%2C_paddestoelkolommen_-_Rotterdam_-_20002442_-_RCE.jpg",
-    "Columns stand back, so the glass runs past them"
+    "0c/RSB_Philharmonie.jpg",
+    "The clouds hang low over the orchestra and choir",
+    1024
    ],
    [
-    "3e/Exterieur_luchtbruggen_komend_uit_de_tabaksfabriek_richting_expeditiegebouw_%28Schiegebouw%29_-_Rotterdam_-_20002342_-_RCE.jpg",
-    "Conveyor bridges cross to the dispatch building"
+    "fd/2024-05-19-Philharmonie-Foyer.jpg",
+    "Foyer: the folded ceiling is the underside of the hall"
    ],
    [
-    "20/Interieur%2C_de_nieuwe_kantoorinrichting_met_glazen_wanden_%28vergelijk_fotonummer_339.470%29_-_Rotterdam_-_20535956_-_RCE.jpg",
-    "New glass wall, set back from the original windows"
-   ],
-   [
-    "a6/Interieur%2C_gerestaureerde_tearoom%2C_overzicht_met_originele_wandklok%2C_plafondlamp_en_ronde_verwarming_-_Rotterdam_-_20002438_-_RCE.jpg",
-    "The round tea room on the roof"
+    "ba/Berlin-_Philharmonie%3B_Treppen_im_Innern_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._078818.jpeg",
+    "Foyer stairs in 1965, splitting towards the terraces",
+    1181
    ]
   ]
  }

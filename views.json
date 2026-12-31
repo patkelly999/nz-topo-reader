@@ -1,5 +1,38 @@
 [
  {
+  "id": "berlin-philharmonie",
+  "day": 47,
+  "name": "Berlin Philharmonie",
+  "architects": "Hans Scharoun",
+  "year": "1963",
+  "place": "Berlin, Germany",
+  "plans": "https://www.metalocus.es/en/news/berliner-philharmonie-history-and-new-concept",
+  "photos": [
+   [
+    "62/Philharmonie_und_Kammermusiksaal_Berlin_-_von_oben.jpg",
+    "Tent roofs from above: the main hall is on the right"
+   ],
+   [
+    "a9/2024-05-19-Berliner-Philharmonie.jpg",
+    "Terraced seat blocks, with low walls that reflect sound"
+   ],
+   [
+    "0c/RSB_Philharmonie.jpg",
+    "The clouds hang low over the orchestra and choir",
+    1024
+   ],
+   [
+    "fd/2024-05-19-Philharmonie-Foyer.jpg",
+    "Foyer: the folded ceiling is the underside of the hall"
+   ],
+   [
+    "ba/Berlin-_Philharmonie%3B_Treppen_im_Innern_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._078818.jpeg",
+    "Foyer stairs in 1965, splitting towards the terraces",
+    1181
+   ]
+  ]
+ },
+ {
   "id": "van-nelle-factory",
   "day": 46,
   "name": "Van Nelle Factory",

@@ -583,5 +583,18 @@
   "lng": 4.4336,
   "file": "046-van-nelle-factory.epub",
   "size": 393785
+ },
+ {
+  "day": 47,
+  "slug": "berlin-philharmonie",
+  "name": "Berlin Philharmonie",
+  "architects": "Hans Scharoun",
+  "year": "1963",
+  "place": "Berlin, Germany",
+  "term": "Vineyard hall",
+  "lat": 52.51,
+  "lng": 13.3697,
+  "file": "047-berlin-philharmonie.epub",
+  "size": 410772
  }
 ]
