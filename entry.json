@@ -1,171 +1,165 @@
 {
- "day": 47,
- "slug": "berlin-philharmonie",
- "name": "Berlin Philharmonie",
- "architects": "Hans Scharoun",
- "year": "1963",
- "place": "Berlin, Germany",
- "lat": 52.51,
- "lng": 13.3697,
- "term": "Vineyard hall",
+ "day": 48,
+ "slug": "igualada-cemetery",
+ "name": "Igualada Cemetery",
+ "architects": "Enric Miralles and Carme Pinós",
+ "year": "1994",
+ "place": "Igualada, Spain",
+ "lat": 41.5925,
+ "lng": 1.6371,
+ "term": "Earthwork",
  "facts": [
   [
    "Where",
-   "Herbert-von-Karajan-Strasse, on the southern edge of the Tiergarten"
+   "Carrer dels Països Baixos, on the eastern edge of Igualada, about 60 km from Barcelona"
   ],
   [
-   "Architect",
-   "Hans Scharoun, with Edgar Wisniewski in the team"
-  ],
-  [
-   "Acoustics",
-   "Lothar Cremer, Technical University of Berlin"
+   "Architects",
+   "Enric Miralles and Carme Pinós"
   ],
   [
    "For",
-   "The Berlin Philharmonic Orchestra"
+   "Igualada Town Council"
   ],
   [
    "Built",
-   "1960 to 1963"
+   "1985 to 1994, in phases, and never finished"
   ],
   [
    "Type",
-   "Concert hall"
+   "Cemetery and park"
   ],
   [
-   "Movement",
-   "Organic architecture"
+   "Holds",
+   "798 niches, 22 tombs and 8 graves in the ground, according to the sign on site"
   ]
  ],
- "oneline": "put the orchestra in the middle, then let everything else, from the seats to the roofline, grow out from it.",
+ "oneline": "cut a street into a hillside, and let the graves themselves hold back the earth.",
  "cover": "cover.jpg",
  "lead": {
-  "img": "aerial.jpg",
-  "cap": "The hall from above. Notice that there’s no main front. The roof sags and climbs like a tent, because it follows the ceiling of the room below."
+  "img": "street.jpg",
+  "cap": "The sunken street. On the left, rows of burial niches under one long curved cornice. Trees and old railway sleepers share the floor."
  },
  "chapters": [
   {
    "title": "The problem",
    "blocks": [
-    "The orchestra’s old hall, a converted skating rink, was destroyed in an air raid in January 1944. In 1956 West Berlin held a competition for a new one. The brief asked for about two thousand seats and a <b>reverberation time</b> of two seconds. That’s how long a sound takes to die away after it stops.",
-    "There was a safe answer. Many of the best-loved older halls are <b>shoeboxes</b>: long, narrow rooms with the orchestra at one end. The side walls are close, so they send sound back to you quickly. But most of the audience ends up a long way off, all facing the same way.",
-    "Scharoun started from people. He asked if it was an accident that people form a circle whenever music is improvised. So he put the orchestra near the middle and the audience all round it. The jury chose his design by nine votes to four, and the conductor Herbert von Karajan backed it strongly.",
-    "The site then changed. The hall was first meant for Wilmersdorf, in the west of the city. In 1959 it moved to the edge of the Tiergarten, as the first piece of a new cultural quarter. The foundation stone was laid in September 1960. Less than a year later the Berlin Wall went up close by. A hall meant for the centre of a whole city opened, on 15 October 1963, at the edge of half of one."
+    "By 1979 Igualada’s old cemetery, opened in 1819, was almost full. The town council needed a new one, and it didn’t have a pretty site to give. It had leftover plots at the far end of an industrial estate, above a bend in the Òdena stream. A local history calls it a dead end that was hard to sell.",
+    "The ground was grey <b>marl</b>, a soft, crumbly mix of clay and lime. At street level the neighbours were sheds. Down towards the stream there were hills and sky.",
+    "The council held a competition. In May 1985 it chose a scheme by Enric Miralles and Carme Pinós, who ran a studio together then, entered with Alberto Noguerol and Victòria Giró. Its motto was “Zemen+iri”. The Z stood for the shape of the route, and the cross for the chapel.",
+    "A normal Catalan cemetery is a walled town of the dead, with a grand gate, straight streets and stacked burial niches. The team kept the street and the stack. They dropped the wall and the gate, and put the street in the ground."
    ]
   },
   {
    "title": "The big moves",
    "blocks": [
-    "<b>1. Music in the middle.</b> The orchestra isn’t at the exact centre. One Spanish study puts about 70 per cent of the audience in front, with the rest behind and at the sides.",
-    "<b>2. Break up the crowd.</b> The seats are split into blocks, set at different heights and angles. You belong to a small group, not a sea of heads.",
-    "<b>3. Lift the hall.</b> The room is raised, and the foyer slides in underneath.",
-    "<b>4. Work from the inside out.</b> The outside is what’s left when the inside is right. Asked about the outside, Scharoun replied, “Does it have a façade?”"
+    "<b>1. Cut, don’t build up.</b> The project is an <b>earthwork</b>: architecture made by cutting and holding the ground. You walk down into it, and the sheds drop out of sight.",
+    "<b>2. Make the route the plan.</b> The competition scheme was a Z of three long arms, zigzagging down the slope to the stream. There’s no central building. The walk is the building.",
+    "<b>3. Let the graves hold the hill.</b> The niches line the cut, so they’re also its walls.",
+    "<b>4. Use materials that age.</b> Concrete, rusting steel, loose stone and old timber. Nothing needs to look new."
    ]
   },
   {
-   "title": "The clever part: the vineyard",
+   "title": "The clever part: a wall of graves",
    "blocks": [
-    "Scharoun described the hall as a valley. The orchestra is at the bottom, and terraced vineyards climb the slopes around it. The ceiling above is the sky.",
+    "Start with the unit. A burial niche, or <b>loculus</b>, is a deep slot, just big enough for a coffin, closed by a slab. Stacked up, loculi make a honeycomb: thick, heavy and full of cross walls. That’s close to what you want from a <b>retaining wall</b>, which has to resist the sideways push of the earth behind it.",
+    "So Miralles and Pinós made one thing do both jobs. The niches are precast concrete pieces, made in moulds and then stacked and overlapped on site. Some of the same kind of pieces also face the retaining walls. In places the wall of the dead is what holds back the hill.",
     {
-     "img": "hall.jpg",
-     "cap": "Look at the pale walls between the blocks of seats. Each one holds up a terrace, and also throws sound across to the listeners nearby."
+     "img": "niches.jpg",
+     "cap": "Look at the right-hand edge. The stack leans back as it climbs, and the side walls of each niche are cut on a slant. The cornice then curls out over the flowers."
     },
-    "It’s a lovely picture, but it made a hard acoustic problem. Lothar Cremer, the acoustician, first tried to talk Scharoun out of it. Instruments and voices don’t send sound equally in every direction. And in a wide room, the side walls are too far away to help.",
-    "What’s missing is the <b>early reflection</b>. This is sound that bounces off a surface close by and reaches you just after the direct sound. Your ear blends the two, so the music feels fuller and closer. If the bounce comes too late, you may hear it as an echo.",
-    "The terraces solve this. Every change of level needs a low wall, and every low wall can be a reflector. So the hall makes its own side walls, in small pieces, right where people sit. The thing that shapes the crowd also shapes the sound. This is now called a <b>vineyard hall</b>."
-   ]
-  },
-  {
-   "title": "The ceiling",
-   "blocks": [
-    "Now picture the section. The floor is a bowl, rising away from the orchestra. The ceiling does the opposite. It’s highest over the players, at about 22 m, and comes down towards the back rows in three <b>convex</b> curves, bulging into the room.",
-    "A dome would gather sound into one spot. A convex surface spreads it out. This tent shape sends sound to the far seats while avoiding a hot spot in the middle.",
-    "But 22 m is too high for the players. They need to hear each other, and a reflection from up there comes back late. So ten curved polyester panels, known as <b>clouds</b>, hang about 12 m above the platform.",
-    {
-     "img": "clouds.jpg",
-     "cap": "The clouds hang low over the players and return their sound quickly. Notice that the platform has angled sides, and that seats rise directly behind the choir."
-    },
-    "The ceiling also carries 136 small pyramids that soak up low notes. The height isn’t for show either. The Philharmonic’s own account gives about 10 cubic metres of air for each listener, which the long reverberation needs. The farthest seat is only about 30 m from the platform, though sources give anything from 28 to 35 m."
+    "Now picture the section. The path is the floor of a trench. On each side, three to five rows of niches climb above you. In this row they lean away, which opens the trench to the sky. Elsewhere some lean towards you, so the space tightens. Each row shifts from the one below. The town’s architect, Carles Crespo, says this made it very complex to build, and that it was all drawn by hand.",
+    "On top sits a curved concrete <b>cornice</b>. It shelters the niche fronts and throws a deep shadow along them. It also gives hundreds of small openings one long, clear edge. From the path you read a single bank of earth, not a filing cabinet."
    ]
   },
   {
    "title": "Moving through it",
    "blocks": [
-    "You come in low, under the hall. The foyer’s ceiling is the underside of the seating, so it folds and tilts above you. Thick, slanting columns come down through the space to carry it.",
+    "You arrive by an ordinary estate road. Three big crosses of rusting steel beams stand at the entrance. They double as gates, and they lean like half-fallen props. Then the ground tips down.",
     {
-     "img": "foyer.jpg",
-     "cap": "The foyer. The folded white ceiling is the bottom of the hall. Look at how the columns lean, and how the whole weight of the room seems to hover."
+     "img": "gate.jpg",
+     "cap": "The entrance. The steel crosses are the nearest thing to a monument. On the right, a plain concrete wall rises beside you as the path drops."
     },
-    "There’s no grand staircase on an axis. Instead, stairs split, turn and cross like bridges, each heading for a different part of the terraces. Regular visitors still get lost. But the crowd splits up as it climbs, and you arrive in the hall at your own small block.",
+    "The floor is rough concrete, with old railway sleepers set into it at odd angles. They look like logs drifting down a stream. The architects spoke of a river of life. Your eye follows them downhill.",
     {
-     "img": "stairs.jpg",
-     "cap": "The stairs in 1965. Flights leave in several directions from one landing. Notice the open levels, so you can always see other people moving."
+     "img": "sleepers.jpg",
+     "cap": "Sleepers set flush in the paving. No two line up. They give the floor a current, so it feels as if it’s moving the way you are."
     },
-    "Then the space opens up. You’ve gone from a low, scattered room to a tall one with a single focus. Coloured glass by Alexander Camaro and stone floors with mosaics by Erich F. Reuter give you landmarks along the way."
+    "Trees grow straight out of this concrete, in triangular gaps left for them. Their shade breaks up the long walls. Side stairs climb between the niche blocks to a higher terrace, so you can look back over the route.",
+    "The path ends in a rounded court, open to the sky. Here the walls change to <b>gabions</b>: steel cages packed with loose stone. Family tombs are set into them, like caves in a bank. Because the court is a dead end, you can’t pass through. You stop, turn, and climb back up."
+   ]
+  },
+  {
+   "title": "The building you hardly see",
+   "blocks": [
+    "Near the top are a chapel and a block that once held the vigil room, morgue and autopsy room. They’re half buried, with earth and grass on the roof. The chapel is a triangle of raw concrete. Light drops in through round and slotted openings.",
+    {
+     "img": "oculus.jpg",
+     "cap": "An opening to the sky. Notice how deep the concrete tube is. It hides the edge of the roof, so you see only a disc of blue and a moving patch of sun."
+    }
    ]
   },
   {
    "title": "What went wrong, or changed",
    "blocks": [
-    "Money ran short. The first estimate was 7 million marks, and the final cost was about 17.5 million. The polyester panels planned for the outside cost too much, so the concrete was simply painted ochre. In time it cracked, and some of the steel inside was exposed. The gold <b>anodised aluminium</b> you see today was added around 1978 to 1981, after his death in 1972.",
-    "The sound needed work too. Musicians weren’t happy at first, and the hall was adjusted. In 1975 the platform was raised. In 1991 a piece of the plaster ceiling fell, and the whole ceiling was replaced.",
-    "In May 2008, repair work set the roof build-up on fire. About a quarter of the roof burned. But the roof has two concrete shells, one above the other. The outer one held, the hall below was barely touched, and concerts were back within weeks."
+    "It was never finished. Work began in 1988, the cemetery opened in April 1991, and the first burial was that November. Building went on in phases until about 1994. Only the first arm of the Z was built. The chapel is still a shell. Pinós later added a crematorium.",
+    "Not everyone in town loves it. A 2018 study at the University of Barcelona found that many local people use it only because the old cemetery is full. Some told the researcher, “We want a cemetery.” They missed the familiar signs of mourning. The architects had wanted matching headstones, and that caused a row. It ended in a compromise. Look at the niches now and you’ll see flowers, crosses and photos in every style.",
+    "The study also noted damp stains, and an air of neglect. Ageing was part of the idea. But a family may see decay where an architect sees patina.",
+    "Miralles died in 2000, aged 45. He’s buried here, in one of the tombs."
    ]
   },
   {
    "title": "What it changed",
    "blocks": [
-    "Berliners joked about “Karajan’s circus”. Then the world copied it. Suntory Hall in Tokyo, Walt Disney Concert Hall in Los Angeles and the Philharmonie de Paris all have vineyard seating. So does the Elbphilharmonie, day 37 in your atlas, where the terraces are stacked much more steeply.",
-    "<b>The lesson that lasts:</b> one element can do several jobs. A terrace wall holds up seats, makes a group, and carries sound.",
-    "<b>The caution:</b> the plan isn’t equal for everyone. Behind the orchestra you see the conductor’s face, but you hear a different balance. That’s the price of putting everyone in one circle."
+    "The cemetery won Catalonia’s FAD architecture prize in 1992 and made Miralles known around the world. In 2021, still incomplete, it was given Catalonia’s highest level of heritage protection. It’s now a standard lesson in building with topography.",
+    "It had teachers of its own. Miralles and Pinós used prize money to visit Asplund and Lewerentz’s Woodland Cemetery in Stockholm, where the landscape also leads and the buildings follow. The upper tier of niches borrows from Gaudí’s Park Güell, also in Catalonia.",
+    "<b>The lesson that lasts:</b> if you must hold back the ground, ask what else the wall could hold.",
+    "<b>The caution:</b> a strong idea about death isn’t the same as comfort. People need places for their own rituals too."
    ]
   }
  ],
  "words": [
   [
-   "Vineyard hall",
-   "A concert hall where the audience sits in terraced blocks around the orchestra, and the low walls between the blocks reflect sound."
+   "Earthwork",
+   "Architecture made by cutting, moving and holding the ground, rather than by placing an object on it."
   ],
   [
-   "Early reflection",
-   "Sound that bounces off a nearby surface and reaches you just after the direct sound. It makes music feel fuller and closer."
+   "Loculus",
+   "A burial niche: a deep slot in a wall, closed by a slab. The plural is loculi."
   ],
   [
-   "Convex",
-   "Curving outwards, towards you. A convex ceiling spreads sound, while a concave one gathers it."
+   "Gabion",
+   "A wire or steel cage filled with loose stone. It works by weight, lets water drain through, and looks like the ground it came from."
   ]
  ],
- "think": "Pick a room you’re designing where people gather. If you drew the group first and the walls last, what shape would the room be?",
+ "think": "Find a retaining wall in a project you’re working on. If it had to earn its place twice, what would its second job be?",
  "credits": [
-  "Photos, via Wikimedia Commons: view from above (also the cover) by Raimond Spekking, 2007, CC BY-SA 4.0; hall and foyer by Gunnar Klack, 2024, CC BY-SA 4.0; orchestra and clouds by Andreas Praefcke, public domain; stairs by Willy Pragher, 1965, Landesarchiv Baden-Württemberg, CC BY 4.0. Cropped and converted to greyscale.",
-  "Facts checked against the Berliner Philharmoniker’s pages on the architecture and acoustics, and their Google Arts and Culture story; Beata Kornatowska in Przegląd Zachodni (2017); Leo Beranek on concert halls (2014); Ribot Manzano in REIA (2023); a study of the hall by María Teresa Solbes Francisco (Valencia); the insurers’ report on the fire in Schadenprisma (2009); Metropolis; Metalocus; berlin.de; and the Getty.",
-  "Sources disagree on several points. The number of seats is given as 2,218, 2,250, 2,440 and several figures between. The competition win is dated 1956 or January 1957. The hall’s volume is 26,000 cubic metres (the Philharmonic) or 21,000 (Solbes Francisco). Beranek puts over 40 per cent of the audience behind and beside the platform, not 30. The gold cladding is dated 1978 to 1981 or 1979 to 1981."
+  "Photos, via Wikimedia Commons: niches (also the cover) by Jordiferrer, 2014, CC BY-SA 4.0; sunken street, entrance, sleepers and opening by Mcginnly, 2006, CC BY-SA 3.0. Cropped and converted to greyscale.",
+  "Facts checked against the official heritage listing (BOE, 30 July 2021); Arquitectura Catalana, by the Catalan architects’ institute; Revista d’Igualada no. 6 (2000); Dolors García-Torra’s thesis, University of Barcelona (2018); an interview with Carles Crespo in Surtdecasa (2018); Libero Carlo Palazzolo in FAmagazine; Barcelona Metropolitan (2018); ArchEyes; Arquitectura Viva; and the information sign on site.",
+  "Sources disagree on dates. The competition is given as 1983, 1984 or 1985, when the winner was announced. Building is given as 1985 to 1994 (the listing), 1987 to 1995 (the sign), or from 1988. The opening is April 1991 (Revista d’Igualada) or 1992 (Arquitectura Catalana). Some writers call the site a former quarry. Others say only that it looks like one."
  ],
  "views": {
-  "plans": "https://www.metalocus.es/en/news/berliner-philharmonie-history-and-new-concept",
+  "plans": "https://archeyes.com/the-igualada-cemetery-by-miralles-pinos-eternal-echoes/",
   "photos": [
    [
-    "62/Philharmonie_und_Kammermusiksaal_Berlin_-_von_oben.jpg",
-    "Tent roofs from above: the main hall is on the right"
+    "a2/Igualada_5.JPG",
+    "The sunken street, with niches under a curved cornice"
    ],
    [
-    "a9/2024-05-19-Berliner-Philharmonie.jpg",
-    "Terraced seat blocks, with low walls that reflect sound"
+    "a6/Nou_cementiri_d%27Igualada_-_2014_-_02.JPG",
+    "The niches lean back; the cornice curls out over them"
    ],
    [
-    "0c/RSB_Philharmonie.jpg",
-    "The clouds hang low over the orchestra and choir",
-    1024
+    "14/Igualada_pan02.jpg",
+    "Entrance: leaning crosses of rusting steel"
    ],
    [
-    "fd/2024-05-19-Philharmonie-Foyer.jpg",
-    "Foyer: the folded ceiling is the underside of the hall"
+    "0c/Igualada_sleepers.jpg",
+    "Old railway sleepers drift through the concrete floor"
    ],
    [
-    "ba/Berlin-_Philharmonie%3B_Treppen_im_Innern_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._078818.jpeg",
-    "Foyer stairs in 1965, splitting towards the terraces",
-    1181
+    "61/Igualada_oculus.JPG",
+    "A deep round opening brings light into the building"
    ]
   ]
  }

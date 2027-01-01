@@ -596,5 +596,18 @@
   "lng": 13.3697,
   "file": "047-berlin-philharmonie.epub",
   "size": 410772
+ },
+ {
+  "day": 48,
+  "slug": "igualada-cemetery",
+  "name": "Igualada Cemetery",
+  "architects": "Enric Miralles and Carme Pinós",
+  "year": "1994",
+  "place": "Igualada, Spain",
+  "term": "Earthwork",
+  "lat": 41.5925,
+  "lng": 1.6371,
+  "file": "048-igualada-cemetery.epub",
+  "size": 384343
  }
 ]

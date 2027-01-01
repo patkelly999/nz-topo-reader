@@ -1,5 +1,36 @@
 [
  {
+  "id": "igualada-cemetery",
+  "day": 48,
+  "name": "Igualada Cemetery",
+  "architects": "Enric Miralles and Carme Pinós",
+  "year": "1994",
+  "place": "Igualada, Spain",
+  "plans": "https://archeyes.com/the-igualada-cemetery-by-miralles-pinos-eternal-echoes/",
+  "photos": [
+   [
+    "a2/Igualada_5.JPG",
+    "The sunken street, with niches under a curved cornice"
+   ],
+   [
+    "a6/Nou_cementiri_d%27Igualada_-_2014_-_02.JPG",
+    "The niches lean back; the cornice curls out over them"
+   ],
+   [
+    "14/Igualada_pan02.jpg",
+    "Entrance: leaning crosses of rusting steel"
+   ],
+   [
+    "0c/Igualada_sleepers.jpg",
+    "Old railway sleepers drift through the concrete floor"
+   ],
+   [
+    "61/Igualada_oculus.JPG",
+    "A deep round opening brings light into the building"
+   ]
+  ]
+ },
+ {
   "id": "berlin-philharmonie",
   "day": 47,
   "name": "Berlin Philharmonie",
